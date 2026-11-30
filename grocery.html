@@ -271,6 +271,8 @@
     knownNames = suggestNames([
       ...Object.keys(HE_TO_EN),
       ...Object.values(HE_TO_EN),
+      ...Object.values(GROUP_FOR).flat(),
+      ...Object.keys(ICON_FOR),
       ...items.map(englishName),
       ...orders.flatMap(o => o.items.map(englishName)),
     ]);
