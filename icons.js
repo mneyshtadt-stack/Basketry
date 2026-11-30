@@ -143,7 +143,6 @@ export const ICON_FOR = {
   'english breakfast tea': 'photos/english-breakfast-tea-own.jpg',
   'corn thins': 'photos/corn-thins-own.jpg',
   'frozen french fries': 'photos/frozen-french-fries-own.jpg',
-  'yellow onion': 'photos/yellow-onion-own.jpg',
   'yogurt': 'photos/yogurt.jpg',
   'apples': 'photos/apple.jpg',
   'apricots': 'photos/apricot.jpg',
