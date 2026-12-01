@@ -993,6 +993,13 @@
     "artist": "project owner",
     "licence": "Owner's own photo"
   },
+  "granulated garlic": {
+    "file": "granulated-garlic-own.png",
+    "title": "Granulated garlic (owner's own photo)",
+    "page": "",
+    "artist": "project owner",
+    "licence": "Owner's own photo"
+  },
   "ginger": {
     "file": "ginger-own.jpg",
     "title": "Ginger (owner's own photo)",
