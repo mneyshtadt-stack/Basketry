@@ -797,6 +797,13 @@
     "artist": "project owner",
     "licence": "Owner's own photo"
   },
+  "mandarin orange": {
+    "file": "mandarin-own.jpg",
+    "title": "Mandarin orange (owner's own photo)",
+    "page": "",
+    "artist": "project owner",
+    "licence": "Owner's own photo"
+  },
   "olive": {
     "file": "olive-own.jpg",
     "title": "Olive (owner's own photo)",
