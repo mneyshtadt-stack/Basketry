@@ -139,7 +139,7 @@ This work was made by Masum-al-Hasan Rocky and released under the license(s) sta
 - **pear** - Pear (owner's own photo), project owner, Owner's own photo
 - **tomato paste** - Tomato paste (owner's own photo), project owner, Owner's own photo
 - **raspberry** - Raspberry (owner's own photo), project owner, Owner's own photo
-- **sea bass fish** - Sea bass fish (owner's own photo), project owner, Owner's own photo
+- **sea bass (branzino fish)** - Sea Bass (Branzino fish) (owner's own photo), project owner, Owner's own photo
 - **burrata cheese** - Burrata cheese (owner's own photo), project owner, Owner's own photo
 - **english breakfast tea** - English breakfast tea (owner's own photo), project owner, Owner's own photo
 - **raspberry syrup** - Raspberry syrup (owner's own photo), project owner, Owner's own photo
@@ -149,7 +149,7 @@ This work was made by Masum-al-Hasan Rocky and released under the license(s) sta
 - **cup-a-soup** - Cup-a-Soup (owner's own photo), project owner, Owner's own photo
 - **soup croutons** - Soup croutons (owner's own photo), project owner, Owner's own photo
 - **grapefruit** - Grapefruit (owner's own photo), project owner, Owner's own photo
-- **dorade fish** - Dorade fish (owner's own photo), project owner, Owner's own photo
+- **dorade (sea bream fish)** - Dorade (Sea Bream fish) (owner's own photo), project owner, Owner's own photo
 - **cauliflower** - Cauliflower (owner's own photo), project owner, Owner's own photo
 - **broccoli** - Broccoli (owner's own photo), project owner, Owner's own photo
 - **rigatoni pasta** - Rigatoni pasta (owner's own photo), project owner, Owner's own photo
