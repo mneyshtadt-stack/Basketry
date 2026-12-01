@@ -83,8 +83,12 @@ export function uniqueByName(names) {
 
 // The group for an English product name, or 'Other'.
 export function groupOf(name) {
-  for (const [group, names] of Object.entries(GROUP_FOR)) {
-    if (names.includes(String(name ?? '').toLowerCase())) return group;
+  const n = String(name ?? '').toLowerCase();
+  // Try the name as typed, then without a plural ending (Bananas -> banana, Peaches -> peach, Strawberries -> strawberry).
+  for (const form of [n, n.replace(/ies$/, 'y'), n.replace(/es$/, ''), n.replace(/s$/, '')]) {
+    for (const [group, names] of Object.entries(GROUP_FOR)) {
+      if (names.includes(form)) return group;
+    }
   }
   return 'Other';
 }

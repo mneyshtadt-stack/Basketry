@@ -487,7 +487,8 @@
       if (!readOnly) p.append(Object.assign(document.createElement('small'), { textContent: 'Add your first item above to start.' }));
       listEl.append(p);
     }
-    for (const group of groupByCategory(shown)) {
+    // Items saved as "Other" before a product was in the groups are regrouped from their name.
+    for (const group of groupByCategory(shown.map(i => i.category === 'Other' ? { ...i, category: groupOf(englishName(i)) } : i))) {
       const h = document.createElement('h2');
       h.textContent = group.category;
       const ul = document.createElement('ul');
