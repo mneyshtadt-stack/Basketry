@@ -29,6 +29,7 @@ export const ICON_FOR = {
   'sweet chili sauce': 'photos/sweet-chili-sauce-own.jpg',
   'steak': 'photos/steak-own.jpg',
   'olive': 'photos/olive-own.jpg',
+  'cookie': 'photos/cookie-own.jpg',
   'tilapia (st. peter\'s fish)': 'photos/tilapia-own.jpg',
   'beet': 'photos/beet-own.jpg',
   'cherry tomato': 'photos/cherry-tomato-own.jpg',
