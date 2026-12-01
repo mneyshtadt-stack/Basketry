@@ -267,15 +267,31 @@
 
   // Suggestions: grocery words plus anything already used in a list or order.
   let knownNames = [];
+  // Drop a plural when its singular is also suggested (Bananas, Peaches, Eggs), keeping the singular.
+  function dropPlurals(names) {
+    const lower = new Set(names.map(n => n.toLowerCase()));
+    return names.filter(n => {
+      const l = n.toLowerCase();
+      return !((l.endsWith('es') && lower.has(l.slice(0, -2))) || (l.endsWith('s') && lower.has(l.slice(0, -1))));
+    });
+  }
+  // Several names can share one photo (Banana and Bananas); suggest only the shortest of them.
+  function shortestPerPhoto() {
+    const best = new Map();
+    for (const [name, photo] of Object.entries(ICON_FOR)) {
+      if (!best.has(photo) || name.length < best.get(photo).length) best.set(photo, name);
+    }
+    return [...best.values()];
+  }
   function renderSuggestions() {
-    knownNames = suggestNames([
+    knownNames = dropPlurals(suggestNames([
       ...Object.keys(HE_TO_EN),
       ...Object.values(HE_TO_EN),
       ...Object.values(GROUP_FOR).flat(),
-      ...Object.keys(ICON_FOR),
+      ...shortestPerPhoto(),
       ...items.map(englishName),
       ...orders.flatMap(o => o.items.map(englishName)),
-    ]);
+    ]));
   }
 
   const nameInput = addForm.elements.name;
