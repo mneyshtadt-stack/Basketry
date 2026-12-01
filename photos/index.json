@@ -6,13 +6,6 @@
     "artist": "project owner",
     "licence": "Owner's own photo"
   },
-  "cottage cheese": {
-    "file": "cottage-cheese.jpg",
-    "title": "Cottage Cheese.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Cottage_Cheese.jpg",
-    "artist": "Stu Spivack - flickr.com",
-    "licence": "CC BY-SA 2.0"
-  },
   "yogurt": {
     "file": "yogurt.jpg",
     "title": "Joghurt.jpg",
@@ -846,7 +839,7 @@
     "artist": "project owner",
     "licence": "Owner's own photo"
   },
-  "cottage": {
+  "cottage cheese": {
     "file": "cottage-own.jpg",
     "title": "Cottage cheese (owner's own photo)",
     "page": "",
