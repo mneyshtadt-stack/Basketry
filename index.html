@@ -285,7 +285,6 @@
   }
   function renderSuggestions() {
     knownNames = dropPlurals(suggestNames([
-      ...Object.keys(HE_TO_EN),
       ...Object.values(HE_TO_EN),
       ...Object.values(GROUP_FOR).flat(),
       ...shortestPerPhoto(),
@@ -353,11 +352,18 @@
   }
 
   const FISH_NAMES = ['barramundi (sea bass fish)', 'dorade (sea bream fish)', 'sea bass (branzino fish)', 'tilapia (st. peter\'s fish)', 'mackerel', 'salmon', 'smoked salmon', 'tuna', 'clupeidae'];
+  // Typing Hebrew suggests the English product once, however many Hebrew spellings match.
+  function matchHebrew(query) {
+    const out = new Set();
+    for (const [he, en] of Object.entries(HE_TO_EN)) if (he.includes(query)) out.add(cap(en));
+    return [...out];
+  }
   function showSuggestions() {
     const query = nameInput.value.trim();
     const pool = group ? groupCandidates() : knownNames;
     // Typing "fish" lists every fish, including ones whose names don't say fish (mackerel, tuna).
     const matches = uniqueByName(query.toLowerCase() === 'fish' ? FISH_NAMES.map(cap)
+      : /[֐-׿]/.test(query) ? matchHebrew(query)
       : query ? suggestMatches(pool, query, Infinity) : (group ? (GROUP_FOR[group] ?? []).map(cap) : []));
     suggestEl.hidden = matches.length === 0;
     if (matches.length === 0) return;
