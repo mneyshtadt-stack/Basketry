@@ -1,7 +1,7 @@
 // Run with: node --test
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { translateItem, bilingual, hebrewOf, uniqueByName } from './translate.js';
+import { translateItem, bilingual, hebrewOf, uniqueByName, groupOf } from './translate.js';
 
 test('bilingual pairs English and Hebrew both ways', () => {
   assert.deepEqual(bilingual('חלב'), { name: 'milk', he: 'חלב' });
@@ -151,6 +151,8 @@ test('celery Hebrew label maps to English celery and back', () => {
   assert.equal(bilingual('סטייק').name, 'steak');
   assert.equal(bilingual('סלק').name, 'beet');
   assert.equal(bilingual('מנדרינה').name, 'mandarin orange');
+  assert.equal(groupOf('bananas'), 'Fruits');
+  assert.equal(groupOf('oranges'), 'Fruits');
   assert.equal(bilingual('אמנון').name, 'tilapia (st. peter\'s fish)');
 });
 
