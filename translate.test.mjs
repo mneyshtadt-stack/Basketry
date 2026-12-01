@@ -150,6 +150,7 @@ test('celery Hebrew label maps to English celery and back', () => {
   assert.equal(bilingual('רוטב צ\'ילי מתוק').name, 'sweet chili sauce');
   assert.equal(bilingual('סטייק').name, 'steak');
   assert.equal(bilingual('סלק').name, 'beet');
+  assert.equal(bilingual('אמנון').name, 'tilapia');
 });
 
 test('mixed nuts Hebrew label maps to English mixed nuts', () => {

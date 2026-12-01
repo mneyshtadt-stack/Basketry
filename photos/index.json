@@ -790,6 +790,13 @@
     "artist": "project owner",
     "licence": "Owner's own photo"
   },
+  "tilapia": {
+    "file": "tilapia-own.jpg",
+    "title": "Tilapia (owner's own photo)",
+    "page": "",
+    "artist": "project owner",
+    "licence": "Owner's own photo"
+  },
   "beet": {
     "file": "beet-own.jpg",
     "title": "Beet (owner's own photo)",
