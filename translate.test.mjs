@@ -6,7 +6,7 @@ import { translateItem, bilingual, hebrewOf, uniqueByName } from './translate.js
 test('bilingual pairs English and Hebrew both ways', () => {
   assert.deepEqual(bilingual('חלב'), { name: 'milk', he: 'חלב' });
   assert.deepEqual(bilingual('תפוחי אדמה'), { name: 'potato', he: 'תפוחי אדמה' });
-  assert.deepEqual(bilingual('eggplant'), { name: 'eggplant' });
+  assert.deepEqual(bilingual('eggplant'), { name: 'eggplant', he: 'חציל' });
   assert.deepEqual(bilingual('משהו'), { name: 'משהו' });
 });
 
