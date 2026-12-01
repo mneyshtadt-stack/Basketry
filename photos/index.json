@@ -797,6 +797,13 @@
     "artist": "project owner",
     "licence": "Owner's own photo"
   },
+  "cookie": {
+    "file": "cookie-own.jpg",
+    "title": "Cookie (owner's own photo)",
+    "page": "",
+    "artist": "project owner",
+    "licence": "Owner's own photo"
+  },
   "olive": {
     "file": "olive-own.jpg",
     "title": "Olive (owner's own photo)",
