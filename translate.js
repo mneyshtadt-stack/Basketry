@@ -21,7 +21,7 @@ export const HE_TO_EN = {
   'נייר טואלט': 'toilet paper', 'שמפו': 'shampoo', 'משחת שיניים': 'toothpaste',
   'אבקת כביסה': 'laundry detergent', 'סוללות': 'batteries', 'רוטב צ\'ילי מתוק': 'sweet chili sauce',
   'פיצה': 'pizza', 'פיצה קפואה': 'frozen pizza',
-  'אפרסק': 'peach', 'אפרסקים': 'peach', 'קיווי': 'kiwi', 'ג\'ינג\'ר': 'ginger', 'מקרל': 'mackerel', 'קישואים': 'courgette', 'זוקיני': 'zucchini', 'ברמונדי': 'barramundi fish', 'שמנת לבישול': 'cooking cream', 'רימונים': 'pomegranate', 'רימון': 'pomegranate', 'פירורי לחם': 'breadcrumbs', 'פטה כבשים': 'feta sheep cheese', 'פטה כבשים 20% פיראוס': 'feta sheep cheese', 'כבד עוף': 'chicken liver', 'כבד עןף': 'chicken liver', 'כבד בקר': 'beef liver',
+  'אפרסק': 'peach', 'אפרסקים': 'peach', 'קיווי': 'kiwi', 'ג\'ינג\'ר': 'ginger', 'מקרל': 'mackerel', 'קישואים': 'courgette', 'זוקיני': 'zucchini', 'ברמונדי': 'barramundi (sea bass fish)', 'שמנת לבישול': 'cooking cream', 'רימונים': 'pomegranate', 'רימון': 'pomegranate', 'פירורי לחם': 'breadcrumbs', 'פטה כבשים': 'feta sheep cheese', 'פטה כבשים 20% פיראוס': 'feta sheep cheese', 'כבד עוף': 'chicken liver', 'כבד עןף': 'chicken liver', 'כבד בקר': 'beef liver',
   'בצל אדום': 'red onion', 'בצל ירוק': 'green onion',
 };
 
@@ -62,7 +62,7 @@ export const GROUP_FOR = {
   'Fruits': ['grapefruit', 'pear', 'raspberry', 'apple', 'banana', 'orange', 'lemon', 'clementine', 'apricot', 'strawberry', 'grapes', 'peach', 'plum', 'avocado', 'kiwi', 'pomegranate'],
   'Vegetables': ['mushrooms', 'broccoli', 'cauliflower', 'tomato', 'cherry tomato', 'cucumber', 'onion', 'red onion', 'green onion', 'garlic', 'potato', 'sweet potato', 'carrot', 'radish', 'beet', 'celery', 'celery hearts', 'ginger', 'courgette', 'zucchini', 'lettuce', 'romaine lettuce', 'iceberg lettuce', 'pepper', 'chili pepper', 'corn', 'parsley', 'coriander', 'dill', 'white cabbage', 'red cabbage'],
   'Dairy & Eggs': ['milk', 'soy milk', 'lactose-free milk', 'egg', 'cheese', 'grated cheese', 'mozzarella sticks', 'burrata cheese', 'parmesan', 'cream cheese', 'whipping cream', 'white cheese', 'feta sheep cheese', 'cottage', 'yogurt', 'butter', 'cream', 'cooking cream'],
-  'Meat & Fish': ['barramundi fish', 'dorade fish', 'sea bass fish', 'mackerel', 'chicken liver', 'beef liver', 'meat', 'ground meat', 'steak', 'tilapia','chicken','chicken breast', 'chicken drumsticks', 'chicken leg quarters', 'turkey breast', 'salmon', 'smoked salmon', 'tuna', 'clupeidae', 'sausage'],
+  'Meat & Fish': ['barramundi (sea bass fish)', 'dorade fish', 'sea bass fish', 'mackerel', 'chicken liver', 'beef liver', 'meat', 'ground meat', 'steak', 'tilapia','chicken','chicken breast', 'chicken drumsticks', 'chicken leg quarters', 'turkey breast', 'salmon', 'smoked salmon', 'tuna', 'clupeidae', 'sausage'],
   'Bakery': ['bread', 'challah bread', 'small challah', 'pita', 'baguette', 'spelt bread'],
   'Pantry': ['rice', 'rice paper', 'sushi nori', 'mixed nuts', 'milk chocolate', 'pearl barley', 'tomato paste', 'corn thins', 'english breakfast tea', 'pasta', 'rigatoni pasta', 'soup croutons', 'cup-a-soup', 'breadcrumbs', 'buckwheat', 'chia seed', 'baking soda', 'flour', 'sugar', 'salt', 'oil', 'olive oil', 'ketchup', 'sweet chili sauce', 'mayonnaise', 'hummus', 'tahini', 'olive', 'cookie', 'biscuit', 'chocolate', 'snack', 'coffee', 'tea'],
   'Frozen': ['frozen french fries', 'frozen pizza', 'pizza', 'ice cream'],
