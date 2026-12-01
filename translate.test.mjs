@@ -56,8 +56,8 @@ test('zucchini Hebrew label maps to English zucchini', () => {
   assert.deepEqual(bilingual('זוקיני'), { name: 'zucchini', he: 'זוקיני' });
 });
 
-test('barramundi Hebrew label maps to English barramundi fish', () => {
-  assert.deepEqual(bilingual('ברמונדי'), { name: 'barramundi fish', he: 'ברמונדי' });
+test('barramundi Hebrew label maps to English barramundi (sea bass fish)', () => {
+  assert.deepEqual(bilingual('ברמונדי'), { name: 'barramundi (sea bass fish)', he: 'ברמונדי' });
 });
 
 test('cooking cream Hebrew label maps to English cooking cream', () => {
