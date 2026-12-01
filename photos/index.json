@@ -797,6 +797,13 @@
     "artist": "project owner",
     "licence": "Owner's own photo"
   },
+  "eggplant": {
+    "file": "eggplant-own.jpg",
+    "title": "Eggplant (owner's own photo)",
+    "page": "",
+    "artist": "project owner",
+    "licence": "Owner's own photo"
+  },
   "mandarin orange": {
     "file": "mandarin-own.jpg",
     "title": "Mandarin orange (owner's own photo)",
