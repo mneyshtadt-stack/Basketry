@@ -330,6 +330,14 @@
     if (icon) { avatar.src = icon; avatar.alt = ''; } else { avatar.textContent = n[0].toUpperCase(); }
     const label = document.createElement('span');
     label.append(highlight(n, nameInput.value.trim()));
+    const he = hebrewOf(bilingual(n).name);
+    if (he) {
+      const heEl = document.createElement('span');
+      heEl.lang = 'he';
+      heEl.dir = 'rtl';
+      heEl.textContent = he;
+      label.append(document.createElement('br'), heEl);
+    }
     el.append(avatar, label);
     if (!tile) {
       const arrow = document.createElement('button');
