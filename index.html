@@ -352,10 +352,13 @@
     return el;
   }
 
+  const FISH_NAMES = ['barramundi (sea bass fish)', 'dorade (sea bream fish)', 'sea bass (branzino fish)', 'tilapia (st. peter\'s fish)', 'mackerel', 'salmon', 'smoked salmon', 'tuna', 'clupeidae'];
   function showSuggestions() {
     const query = nameInput.value.trim();
     const pool = group ? groupCandidates() : knownNames;
-    const matches = uniqueByName(query ? suggestMatches(pool, query, Infinity) : (group ? (GROUP_FOR[group] ?? []).map(cap) : []));
+    // Typing "fish" lists every fish, including ones whose names don't say fish (mackerel, tuna).
+    const matches = uniqueByName(query.toLowerCase() === 'fish' ? FISH_NAMES.map(cap)
+      : query ? suggestMatches(pool, query, Infinity) : (group ? (GROUP_FOR[group] ?? []).map(cap) : []));
     suggestEl.hidden = matches.length === 0;
     if (matches.length === 0) return;
     const heading = document.createElement('h3');
