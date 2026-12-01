@@ -102,8 +102,8 @@ test('cauliflower Hebrew label maps to English cauliflower', () => {
   assert.deepEqual(bilingual('כרובית'), { name: 'cauliflower', he: 'כרובית' });
 });
 
-test('dorade Hebrew label maps to English dorade fish', () => {
-  assert.deepEqual(bilingual('דניס'), { name: 'dorade fish', he: 'דניס' });
+test('dorade Hebrew label maps to English dorade (sea bream fish)', () => {
+  assert.deepEqual(bilingual('דניס'), { name: 'dorade (sea bream fish)', he: 'דניס' });
 });
 
 test('grapefruit Hebrew label maps to English grapefruit', () => {
@@ -197,8 +197,8 @@ test('raspberry Hebrew label maps to English raspberry', () => {
   assert.deepEqual(bilingual('פטל'), { name: 'raspberry', he: 'פטל' });
 });
 
-test('sea bass Hebrew label maps to English sea bass fish', () => {
-  assert.deepEqual(bilingual('לברק'), { name: 'sea bass fish', he: 'לברק' });
+test('sea bass Hebrew label maps to English sea bass (branzino fish)', () => {
+  assert.deepEqual(bilingual('לברק'), { name: 'sea bass (branzino fish)', he: 'לברק' });
 });
 
 test('burrata Hebrew label maps to English burrata cheese', () => {
