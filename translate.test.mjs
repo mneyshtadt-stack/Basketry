@@ -212,6 +212,11 @@ test('English breakfast tea Hebrew label maps to English breakfast tea', () => {
   assert.deepEqual(bilingual('תה אינגליש ברקפסט'), { name: 'english breakfast tea', he: 'תה אינגליש ברקפסט' });
 });
 
+test('granulated garlic Hebrew label maps to English granulated garlic', () => {
+  assert.deepEqual(bilingual('שום גבישי'), { name: 'granulated garlic', he: 'שום גבישי' });
+  assert.equal(groupOf('granulated garlic'), 'Pantry');
+});
+
 test('small challah Hebrew label maps to English small challah', () => {
   assert.deepEqual(bilingual('חלה קטנה'), { name: 'small challah', he: 'חלה קטנה' });
 });
