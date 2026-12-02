@@ -49,6 +49,12 @@ export function ordersByMonth(orders) {
   return [...groups].map(([month, list]) => ({ month, orders: list }));
 }
 
+// Splits orders into those dated within the last `days` days (today included) and the older ones; dates are yyyy-mm-dd.
+export function splitRecent(orders, today = new Date().toISOString().slice(0, 10), days = 7) {
+  const cutoff = new Date(Date.parse(today) - days * 864e5).toISOString().slice(0, 10);
+  return { recent: orders.filter(o => o.date >= cutoff), earlier: orders.filter(o => o.date < cutoff) };
+}
+
 // Adds every item of an order to the list as new, unchecked items.
 export function copyOrderToList(list, order) {
   return order.items.reduce((acc, i) => addItem(acc, i.name, i.category, i.qty, i.he), list);

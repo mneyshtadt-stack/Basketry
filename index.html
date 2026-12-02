@@ -179,7 +179,7 @@
   import { addItem, toggleItem, removeItem, setQty, clearDone, groupByCategory, suggestNames, suggestMatches, displayName, CATEGORIES } from './list.js';
   import { bilingual, HE_TO_EN, groupOf, GROUP_FOR, hebrewOf, uniqueByName } from './translate.js';
   import { ICON_FOR } from './icons.js';
-  import { saveOrder, findOrder, copyOrderToList, deleteOrder, searchOrders, recentOrders, ordersByMonth, notBoughtCount } from './orders.js';
+  import { saveOrder, findOrder, copyOrderToList, deleteOrder, searchOrders, recentOrders, ordersByMonth, notBoughtCount, splitRecent } from './orders.js';
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js';
   import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js';
   import { initializeFirestore, persistentLocalCache, doc, onSnapshot, setDoc } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js';
@@ -445,22 +445,24 @@
     current.classList.toggle('active', view === '');
     current.textContent = `Current list (${items.length})`;
     current.onclick = () => { view = ''; render(); };
-    const ordersEl = document.getElementById('side-orders');
-    ordersEl.replaceChildren(...ordersByMonth(listedOrders()).flatMap(({ month, orders: list }) => [
-      Object.assign(document.createElement('div'), { className: 'side-label', textContent: monthLabel(month) }),
-      ...list.map(o => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'side-item' + (view === o.id ? ' active' : '');
-        const date = document.createElement('span');
-        date.textContent = dmy(o.date);
-        const count = document.createElement('small');
-        count.textContent = `${o.items.length} items${notBoughtCount(o) ? ` · ${notBoughtCount(o)} not bought` : ''}`;
-        b.replaceChildren(date, count);
-        b.addEventListener('click', () => { view = o.id; render(); });
-        return b;
-      }),
-    ]));
+    const sideLabel = text => Object.assign(document.createElement('div'), { className: 'side-label', textContent: text });
+    const orderButton = o => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'side-item' + (view === o.id ? ' active' : '');
+      const date = document.createElement('span');
+      date.textContent = dmy(o.date);
+      const count = document.createElement('small');
+      count.textContent = `${o.items.length} items${notBoughtCount(o) ? ` · ${notBoughtCount(o)} not bought` : ''}`;
+      b.replaceChildren(date, count);
+      b.addEventListener('click', () => { view = o.id; render(); });
+      return b;
+    };
+    // Orders from the last 7 days come first; older ones are grouped by month.
+    const { recent, earlier } = splitRecent(listedOrders());
+    const parts = recent.length ? [sideLabel('Last 7 days'), ...recent.map(orderButton)] : [];
+    for (const { month, orders: list } of ordersByMonth(earlier)) parts.push(sideLabel(monthLabel(month)), ...list.map(orderButton));
+    document.getElementById('side-orders').replaceChildren(...parts);
     document.getElementById('side-family').textContent = family;
   }
 
