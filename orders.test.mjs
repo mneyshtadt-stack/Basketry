@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { addItem, toggleItem } from './list.js';
-import { saveOrder, findOrder, copyOrderToList, deleteOrder, searchOrders, recentOrders, ordersByMonth, notBoughtCount } from './orders.js';
+import { saveOrder, findOrder, copyOrderToList, deleteOrder, searchOrders, recentOrders, ordersByMonth, notBoughtCount, splitRecent } from './orders.js';
 
 test('searchOrders finds orders by English or Hebrew item name', () => {
   let orders = saveOrder([], addItem([], 'Milk', 'Dairy & Eggs', 1, 'חלב'), '2026-10-01');
@@ -23,6 +23,13 @@ test('notBoughtCount counts items without the bought flag', () => {
 test('recentOrders keeps the newest ones and returns the rest as older', () => {
   const orders = [1, 2, 3].map(n => ({ id: String(n) }));
   assert.deepEqual(recentOrders(orders, 2), { recent: orders.slice(0, 2), older: orders.slice(2) });
+});
+
+test('splitRecent puts orders from the last 7 days first, the rest in earlier', () => {
+  const orders = [{ date: '2026-12-01' }, { date: '2026-11-25' }, { date: '2026-11-24' }];
+  const { recent, earlier } = splitRecent(orders, '2026-12-02', 7);
+  assert.deepEqual(recent.map(o => o.date), ['2026-12-01', '2026-11-25']);
+  assert.deepEqual(earlier.map(o => o.date), ['2026-11-24']);
 });
 
 test('ordersByMonth groups newest-first orders by month', () => {
