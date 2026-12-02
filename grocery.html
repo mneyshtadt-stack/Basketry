@@ -179,7 +179,7 @@
   import { addItem, toggleItem, removeItem, setQty, clearDone, groupByCategory, suggestNames, suggestMatches, displayName, CATEGORIES } from './list.js';
   import { bilingual, HE_TO_EN, groupOf, GROUP_FOR, hebrewOf, uniqueByName } from './translate.js';
   import { ICON_FOR } from './icons.js';
-  import { saveOrder, findOrder, copyOrderToList, deleteOrder, searchOrders, recentOrders, ordersByMonth, notBoughtCount, splitRecent } from './orders.js';
+  import { saveOrder, findOrder, copyOrderToList, deleteOrder, searchOrders, recentOrders, ordersByMonth, notBoughtCount, splitRecent, ordersByYear } from './orders.js';
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js';
   import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js';
   import { initializeFirestore, persistentLocalCache, doc, onSnapshot, setDoc } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js';
@@ -458,10 +458,10 @@
       b.addEventListener('click', () => { view = o.id; render(); });
       return b;
     };
-    // Orders from the last 7 days come first; older ones are grouped by month.
+    // Orders from the last 7 days come first; older ones are grouped by year.
     const { recent, earlier } = splitRecent(listedOrders());
     const parts = recent.length ? [sideLabel('Last 7 days'), ...recent.map(orderButton)] : [];
-    for (const { month, orders: list } of ordersByMonth(earlier)) parts.push(sideLabel(monthLabel(month)), ...list.map(orderButton));
+    for (const { year, orders: list } of ordersByYear(earlier)) parts.push(sideLabel(year), ...list.map(orderButton));
     document.getElementById('side-orders').replaceChildren(...parts);
     document.getElementById('side-family').textContent = family;
   }
