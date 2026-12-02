@@ -49,6 +49,17 @@ export function ordersByMonth(orders) {
   return [...groups].map(([month, list]) => ({ month, orders: list }));
 }
 
+// Groups orders by year ("2026"), keeping their order.
+export function ordersByYear(orders) {
+  const groups = new Map();
+  for (const o of orders) {
+    const year = o.date.slice(0, 4);
+    if (!groups.has(year)) groups.set(year, []);
+    groups.get(year).push(o);
+  }
+  return [...groups].map(([year, list]) => ({ year, orders: list }));
+}
+
 // Splits orders into those dated within the last `days` days (today included) and the older ones; dates are yyyy-mm-dd.
 export function splitRecent(orders, today = new Date().toISOString().slice(0, 10), days = 7) {
   const cutoff = new Date(Date.parse(today) - days * 864e5).toISOString().slice(0, 10);
