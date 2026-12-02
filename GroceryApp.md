@@ -27,7 +27,7 @@ v1 with Firebase sync: the list and saved orders live in one Firestore document,
 - Pictures are looked up by the English name (`bilingual(name).name`), so Hebrew suggestions get pictures too.
 - English item names are singular (Cucumber, Tomato, Apple); the quantity box handles counts.
 - Onion words: בצל יבש and בצל = Onion (English name is Onion, with the yellow onion photo), בצל ירוק = green onion, בצל אדום = red onion. Typing English "onion" gives no Hebrew.
-- `icons.js` - `ICON_FOR` maps each lowercase English name to a photo in `photos/` (about 2.2 MB, 65 photos from Wikimedia Commons, plus the owner's own photos: onions (yellow, green, red), eggs, peaches, oranges, lactose-free milk, challah, radish, romaine and iceberg lettuce, granulated garlic). Names without a photo show a letter circle. `photos/CREDITS.md` lists each photo's author and licence; keep it with the photos.
+- `icons.js` - `ICON_FOR` maps each lowercase English name to a photo in `photos/` (about 2.2 MB, 65 photos from Wikimedia Commons, plus the owner's own photos: onions (yellow, green, red), eggs, peaches, oranges, lactose-free milk, challah, radish, romaine and iceberg lettuce, granulated garlic, dark chocolate). Names without a photo show a letter circle. `photos/CREDITS.md` lists each photo's author and licence; keep it with the photos.
 - `icon.svg` - app logo and icon (green basket with a leaf). Used by the header, the browser tab and the installed app.
 - `package.json` - `npm test` and `npm start` scripts. No dependencies.
 - `.gitignore` - ignores `node_modules/`.
