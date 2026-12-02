@@ -342,6 +342,13 @@
     "artist": "project owner",
     "licence": "Owner's own photo"
   },
+  "dark chocolate": {
+    "file": "dark-chocolate-own.png",
+    "title": "Dark chocolate (owner's own photo)",
+    "page": "",
+    "artist": "project owner",
+    "licence": "Owner's own photo"
+  },
   "milk chocolate": {
     "file": "milk-chocolate-own.jpg",
     "title": "Milk chocolate (owner's own photo)",

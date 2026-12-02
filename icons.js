@@ -136,6 +136,7 @@ export const ICON_FOR = {
   'mixed nuts': 'photos/mixed-nuts-own.jpg',
   'mozzarella sticks': 'photos/mozzarella-sticks-own.jpg',
   'milk chocolate': 'photos/milk-chocolate-own.jpg',
+  'dark chocolate': 'photos/dark-chocolate-own.png',
   'whipping cream': 'photos/whipping-cream-own.jpg',
   'grated cheese': 'photos/grated-cheese-own.jpg',
   'pearl barley': 'photos/pearl-barley-own.jpg',

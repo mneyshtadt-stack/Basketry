@@ -136,6 +136,7 @@ This work was made by Masum-al-Hasan Rocky and released under the license(s) sta
 - **sushi nori** - Sushi nori (owner's own photo), project owner, Owner's own photo
 - **mixed nuts** - Mixed nuts (owner's own photo), project owner, Owner's own photo
 - **mozzarella sticks** - Mozzarella sticks (owner's own photo), project owner, Owner's own photo
+- **dark chocolate** - Dark chocolate (owner's own photo), project owner, Owner's own photo
 - **milk chocolate** - Milk chocolate (owner's own photo), project owner, Owner's own photo
 - **whipping cream** - Whipping cream (owner's own photo), project owner, Owner's own photo
 - **grated cheese** - Grated cheese (owner's own photo), project owner, Owner's own photo
