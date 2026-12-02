@@ -87,6 +87,10 @@
   .side-foot summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
   .side-foot span { display: block; word-break: break-all; }
   .side-item small { display: block; font-size: .8rem; font-weight: 400; color: var(--muted); margin-top: 2px; }
+  .side-year { display: flex; justify-content: space-between; align-items: center; width: 100%; background: transparent; color: var(--muted); border: 0; border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 700; text-align: left; }
+  .side-year:hover { background: var(--bg); }
+  .side-year:disabled { opacity: 1; }
+  .side-search { width: 100%; margin-bottom: 8px; }
   .add-wrap form { margin-bottom: 0; }
   .suggest { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 10; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 12px 32px rgba(0, 0, 0, .16); padding: 14px; max-height: 60vh; overflow-y: auto; }
   .suggest h3 { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 10px; }
@@ -133,6 +137,7 @@
     </div>
     <div>
       <div class="side-label">SAVED ORDERS</div>
+      <input type="search" id="side-search" class="side-search" placeholder="Search by item" aria-label="Search saved orders by item">
       <div id="side-orders"></div>
     </div>
     <details class="side-foot"><summary>Show family code</summary><span id="side-family"></span></details>
@@ -244,6 +249,7 @@
   let loaded = false; // true once the family document has arrived from Firestore
   let view = ''; // '' = current list, otherwise an order id
   let pendingDelete = ''; // order id waiting for a second tap to delete
+  let sideQuery = ''; // item name typed in the sidebar search (all orders, not limited to the newest 12)
   let orderQuery = ''; // item name typed in the order search
   let showAllOrders = false; // false = newest 12 orders only
   const ordersBar = document.getElementById('orders-bar');
@@ -393,6 +399,24 @@
     return showAllOrders ? orders : recentOrders(orders).recent;
   }
 
+  // Year folds in the sidebar: the current year opens by default, your choice is remembered; a search opens every year.
+  let yearState = {};
+  try { yearState = JSON.parse(localStorage.getItem('basketry.yearState')) || {}; } catch { yearState = {}; }
+  function yearOpen(year) {
+    if (sideQuery) return true;
+    return yearState[year] ?? year === String(new Date().getFullYear());
+  }
+  function setYearOpen(year, open) {
+    yearState[year] = open;
+    try { localStorage.setItem('basketry.yearState', JSON.stringify(yearState)); } catch { /* private window: the choice lasts this visit only */ }
+  }
+
+  // Every saved order matching the sidebar search, plus the open one.
+  function sidebarOrders() {
+    const shown = new Set(searchOrders(orders, sideQuery));
+    return orders.filter(o => shown.has(o) || o.id === view);
+  }
+
   // Newest first; an open order stays listed even when a search hides it.
   function listedOrders() {
     const shown = new Set(visibleOrders());
@@ -458,10 +482,24 @@
       b.addEventListener('click', () => { view = o.id; render(); });
       return b;
     };
-    // Orders from the last 7 days come first; older ones are grouped by year.
-    const { recent, earlier } = splitRecent(listedOrders());
+    // Orders from the last 7 days come first; older ones are grouped by year, each year a fold.
+    const { recent, earlier } = splitRecent(sidebarOrders());
     const parts = recent.length ? [sideLabel('Last 7 days'), ...recent.map(orderButton)] : [];
-    for (const { year, orders: list } of ordersByYear(earlier)) parts.push(sideLabel(year), ...list.map(orderButton));
+    for (const { year, orders: list } of ordersByYear(earlier)) {
+      const open = yearOpen(year);
+      const head = document.createElement('button');
+      head.type = 'button';
+      head.className = 'side-year';
+      head.setAttribute('aria-expanded', String(open));
+      head.disabled = Boolean(sideQuery); // a search shows every year, so there is nothing to fold
+      head.textContent = `${year} · ${list.length} ${list.length === 1 ? 'order' : 'orders'}`;
+      const arrow = document.createElement('span');
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = open ? '▾' : '▸';
+      head.append(arrow);
+      head.addEventListener('click', () => { setYearOpen(year, !open); renderSidebar(); });
+      parts.push(head, ...(open ? list.map(orderButton) : []));
+    }
     document.getElementById('side-orders').replaceChildren(...parts);
     document.getElementById('side-family').textContent = family;
   }
@@ -646,6 +684,11 @@
   orderSearch.addEventListener('input', () => {
     orderQuery = orderSearch.value.trim();
     render();
+  });
+
+  document.getElementById('side-search').addEventListener('input', e => {
+    sideQuery = e.target.value.trim();
+    renderSidebar();
   });
 
   moreBtn.addEventListener('click', () => {
