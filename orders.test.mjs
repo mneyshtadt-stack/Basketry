@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { addItem, toggleItem } from './list.js';
-import { saveOrder, findOrder, copyOrderToList, deleteOrder, searchOrders, recentOrders, ordersByMonth, notBoughtCount, splitRecent } from './orders.js';
+import { saveOrder, findOrder, copyOrderToList, deleteOrder, searchOrders, recentOrders, ordersByMonth, notBoughtCount, splitRecent, ordersByYear } from './orders.js';
 
 test('searchOrders finds orders by English or Hebrew item name', () => {
   let orders = saveOrder([], addItem([], 'Milk', 'Dairy & Eggs', 1, 'חלב'), '2026-10-01');
@@ -30,6 +30,11 @@ test('splitRecent puts orders from the last 7 days first, the rest in earlier', 
   const { recent, earlier } = splitRecent(orders, '2026-12-02', 7);
   assert.deepEqual(recent.map(o => o.date), ['2026-12-01', '2026-11-25']);
   assert.deepEqual(earlier.map(o => o.date), ['2026-11-24']);
+});
+
+test('ordersByYear groups newest-first orders by year', () => {
+  const orders = [{ date: '2026-10-08' }, { date: '2026-01-05' }, { date: '2025-12-31' }];
+  assert.deepEqual(ordersByYear(orders).map(g => [g.year, g.orders.length]), [['2026', 2], ['2025', 1]]);
 });
 
 test('ordersByMonth groups newest-first orders by month', () => {
