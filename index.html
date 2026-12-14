@@ -117,6 +117,13 @@
   li.done .list-pic { opacity: .45; }
   .qty { color: var(--accent); background: var(--accent-soft); font-weight: 600; font-size: .85rem; border-radius: 999px; padding: 3px 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .qty input { width: 2.4em; border: 0; background: transparent; color: inherit; font: inherit; text-align: center; padding: 0; }
+  .steps { display: none; }
+  @media (hover: none) and (pointer: coarse) {
+    .qty { display: inline-flex; align-items: center; }
+    .steps { display: inline-flex; flex-direction: column; margin-left: 2px; }
+    .steps button { min-height: 0; height: 22px; width: 30px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--accent); font-size: .7rem; line-height: 1; }
+    .steps button:active { background: var(--card); }
+  }
   .txt { display: flex; flex-direction: column; min-width: 0; }
   .by { color: var(--muted); font-size: .8rem; font-weight: 400; }
   .he { white-space: nowrap; }
@@ -579,6 +586,17 @@
         amount.setAttribute('aria-label', `Quantity of ${item.name}`);
         amount.addEventListener('change', () => update(setQty(items, item.id, amount.value)));
         qty.append('× ', amount);
+        if (!readOnly) {
+          // Phones show no arrows on a number box, so touch screens get their own (hidden where the browser draws them).
+          const steps = Object.assign(document.createElement('span'), { className: 'steps' });
+          for (const [text, label, change] of [['▲', 'More', 1], ['▼', 'Less', -1]]) {
+            const b = Object.assign(document.createElement('button'), { type: 'button', textContent: text });
+            b.setAttribute('aria-label', `${label} ${item.name}`);
+            b.addEventListener('click', () => update(setQty(items, item.id, Number(item.qty) + change)));
+            steps.append(b);
+          }
+          qty.append(steps);
+        }
 
         li.append(label, qty);
         if (!readOnly) {
