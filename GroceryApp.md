@@ -12,7 +12,7 @@ v1 with Firebase sync: the list and saved orders live in one Firestore document,
 
 - `grocery.html` - the app: UI, styles and page logic (ES module).
 - `list.js` - pure list logic: add (first letter capitalized, optional Hebrew `he`, and who added it `by` plus the time `at`, shown on a line under the name as "by Name · dd/mm/yyyy HH:MM" (24-hour clock). All dates in the app show as dd/mm/yyyy (saved-order dates, sidebar, month headings as mm/yyyy); times are 24-hour), displayName ("Potatoes [תפוחי אדמה]"), toggle, remove, clear checked, group by category, suggestion names. No DOM.
-- `translate.js` - Hebrew to English dictionary for common grocery words (offline). `bilingual()` gives English name plus Hebrew (either direction). Unknown words are kept as typed. Add words to `HE_TO_EN`. When two Hebrew spellings map to the same English name, the one listed first is the one shown for that English name (`hebrewOf`), so put the preferred spelling first. The list shows the Hebrew from this dictionary for a known English name (so older items pick up changes); the Hebrew saved on the item is only a fallback.
+- `translate.js` - Hebrew to English dictionary for common grocery words (offline). `bilingual()` gives English name plus Hebrew (either direction). Unknown words are kept as typed. Add words to `HE_TO_EN`. When two Hebrew spellings map to the same English name, the one listed first is the one shown for that English name (`hebrewOf`), so put the preferred spelling first. The list shows the Hebrew from this dictionary for a known English name (so older items pick up changes); the Hebrew saved on the item is only a fallback. In the list the Hebrew sits in a `<bdi class="he">` that never splits across lines, and the "by Name · date" line wraps instead of running under the quantity on phones.
 - `orders.js` - saved orders: snapshot the list (`saveOrder`), find one, copy one back into the list (`copyOrderToList`), split last 7 days from older (`splitRecent`).
 - `list.test.mjs`, `translate.test.mjs`, `orders.test.mjs` - unit tests (node:test).
 - `firestore.rules` - Firestore security rules. Paste into Firebase console → Firestore → Rules.
@@ -43,7 +43,9 @@ v1 with Firebase sync: the list and saved orders live in one Firestore document,
 - Test: `npm test` (Node 18+, uses the built-in test runner).
 - Run: the page uses ES modules and a service worker, so it must be served over HTTP, not opened as a file:
   - `npm start` (runs `npx serve .`), or
-  - `npx http-server .`
+  - `npx http-server .`, or
+  - the "basketry" preview in the workspace `.claude/launch.json` (`python -m http.server 8766 --directory GroceryApp`, run from the workspace folder).
+- The join screen hides the list until a family code is entered, so a local check of the list layout needs a family code or a mock row built in the browser console.
 - Open the URL on a phone, then "Add to Home Screen" to install it.
 
 ## Deploy
