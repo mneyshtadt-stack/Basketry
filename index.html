@@ -118,7 +118,8 @@
   .qty { color: var(--accent); background: var(--accent-soft); font-weight: 600; font-size: .85rem; border-radius: 999px; padding: 3px 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .qty input { width: 2.4em; border: 0; background: transparent; color: inherit; font: inherit; text-align: center; padding: 0; }
   .txt { display: flex; flex-direction: column; min-width: 0; }
-  .by { color: var(--muted); font-size: .8rem; font-weight: 400; white-space: nowrap; }
+  .by { color: var(--muted); font-size: .8rem; font-weight: 400; }
+  .he { white-space: nowrap; }
   .nb { color: #b3261e; font-size: .8rem; font-weight: 600; }
   .empty { color: var(--fg); text-align: center; padding: 44px 16px; line-height: 1.5; }
   .empty small { display: block; margin-top: 6px; font-size: .9rem; color: var(--muted); }
@@ -539,7 +540,10 @@
         const label = document.createElement('label');
         const span = document.createElement('span');
         const en = englishName(item);
-        span.textContent = displayName({ ...item, name: en, he: hebrewOf(en) || item.he });
+        const he = hebrewOf(en) || item.he;
+        span.textContent = en;
+        // The Hebrew sits in its own right-to-left run and never splits across lines, so "[תפוח אדמה]" stays whole.
+        if (he) span.append(' ', Object.assign(document.createElement('bdi'), { className: 'he', textContent: `[${he}]` }));
         const txt = document.createElement('div');
         txt.className = 'txt';
         txt.append(span);
