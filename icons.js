@@ -138,6 +138,7 @@ export const ICON_FOR = {
   'milk chocolate': 'photos/milk-chocolate-own.jpg',
   'dark chocolate': 'photos/dark-chocolate-own.png',
   'date honey': 'photos/date-honey-own.png',
+  'bamba (peanut puffs)': 'photos/bamba-own.png',
   'whipping cream': 'photos/whipping-cream-own.jpg',
   'grated cheese': 'photos/grated-cheese-own.jpg',
   'pearl barley': 'photos/pearl-barley-own.jpg',
