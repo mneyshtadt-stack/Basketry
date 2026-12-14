@@ -342,6 +342,13 @@
     "artist": "project owner",
     "licence": "Owner's own photo"
   },
+  "date honey": {
+    "file": "date-honey-own.png",
+    "title": "Date honey (owner's own photo)",
+    "page": "",
+    "artist": "project owner",
+    "licence": "Owner's own photo"
+  },
   "dark chocolate": {
     "file": "dark-chocolate-own.png",
     "title": "Dark chocolate (owner's own photo)",
