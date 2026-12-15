@@ -1,7 +1,7 @@
-# GroceryApp (brand: Basketry)
+# Basketry
 
 ## Location and backup (15 Dec 2026)
-- Lives in `C:\Dev\GroceryApp` (moved out of OneDrive 15 Dec 2026).
+- Lives in `C:\Dev\Basketry` (moved out of OneDrive 15 Dec 2026; the folder was named GroceryApp until it was renamed the same day).
 - Remotes: `origin` = public repo Basketry (unchanged); `private` = https://github.com/mneyshtadt-stack/Basketry-private (all branches, incl. `backup-before-rewrite`, plus branch `private-files` = main + files kept out of the public repo, e.g. the items-with-pictures xlsx). Push `main` to both remotes; `private-files` is a snapshot, rebuild it when untracked files change.
 
 Brand: **Basketry**. Colours: green `#2e7d32` (accent), off-white `#f6f7f4` (background). Logo: `icon.svg`. Check the name is free before publishing.
@@ -48,7 +48,7 @@ v1 with Firebase sync: the list and saved orders live in one Firestore document,
 - Run: the page uses ES modules and a service worker, so it must be served over HTTP, not opened as a file:
   - `npm start` (runs `npx serve .`), or
   - `npx http-server .`, or
-  - the "basketry" preview in the workspace `.claude/launch.json` (`python -m http.server 8766 --directory C:/Dev/GroceryApp`).
+  - the "basketry" preview in the workspace `.claude/launch.json` (`python -m http.server 8766 --directory C:/Dev/Basketry`).
 - The join screen hides the list until a family code is entered, so a local check of the list layout needs a family code or a mock row built in the browser console.
 - Open the URL on a phone, then "Add to Home Screen" to install it.
 
