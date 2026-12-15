@@ -1,5 +1,10 @@
 # GroceryApp (brand: Basketry)
 
+## Location and backup (15 Dec 2026)
+- Lives in `C:\Dev\GroceryApp` (moved out of OneDrive 15 Dec 2026).
+- Remotes: `origin` = public repo Basketry (unchanged); `private` = https://github.com/mneyshtadt-stack/Basketry-private (all branches, incl. `backup-before-rewrite`, plus branch `private-files` = main + files kept out of the public repo, e.g. the items-with-pictures xlsx). Push `main` to both remotes; `private-files` is a snapshot, rebuild it when untracked files change.
+
+
 Brand: **Basketry**. Colours: green `#2e7d32` (accent), off-white `#f6f7f4` (background). Logo: `icon.svg`. Check the name is free before publishing.
 
 A shared grocery list for the family, as an installable web app (PWA). Works offline.
@@ -37,7 +42,6 @@ v1 with Firebase sync: the list and saved orders live in one Firestore document,
 
 - Repo: https://github.com/mneyshtadt-stack/Basketry (public, branch `main`). Local folder is the same repo; `origin` points there.
 - Push: `git push` from this folder. The GitHub repo was created with a README, so the history was merged once.
-- The folder is inside OneDrive; if `.git` misbehaves (lock or sync errors), move the repo out of OneDrive.
 
 ## Run and test
 
