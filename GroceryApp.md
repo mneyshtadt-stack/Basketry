@@ -4,7 +4,6 @@
 - Lives in `C:\Dev\GroceryApp` (moved out of OneDrive 15 Dec 2026).
 - Remotes: `origin` = public repo Basketry (unchanged); `private` = https://github.com/mneyshtadt-stack/Basketry-private (all branches, incl. `backup-before-rewrite`, plus branch `private-files` = main + files kept out of the public repo, e.g. the items-with-pictures xlsx). Push `main` to both remotes; `private-files` is a snapshot, rebuild it when untracked files change.
 
-
 Brand: **Basketry**. Colours: green `#2e7d32` (accent), off-white `#f6f7f4` (background). Logo: `icon.svg`. Check the name is free before publishing.
 
 A shared grocery list for the family, as an installable web app (PWA). Works offline.
