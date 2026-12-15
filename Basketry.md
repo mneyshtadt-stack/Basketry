@@ -48,7 +48,7 @@ v1 with Firebase sync: the list and saved orders live in one Firestore document,
 - Run: the page uses ES modules and a service worker, so it must be served over HTTP, not opened as a file:
   - `npm start` (runs `npx serve .`), or
   - `npx http-server .`, or
-  - the "basketry" preview in the workspace `.claude/launch.json` (`python -m http.server 8766 --directory C:/Dev/Basketry`).
+  - the "basketry" preview (`python -m http.server 8766 --directory C:/Dev/Basketry`), defined in this project's `.claude/launch.json` (for sessions in `C:\Dev\Basketry`) and in the OneDrive workspace's `.claude/launch.json` (for sessions there).
 - The join screen hides the list until a family code is entered, so a local check of the list layout needs a family code or a mock row built in the browser console.
 - Open the URL on a phone, then "Add to Home Screen" to install it.
 
