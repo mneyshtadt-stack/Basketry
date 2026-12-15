@@ -40,8 +40,8 @@ v1 with Firebase sync: the list and saved orders live in one Firestore document,
 
 ## Git
 
-- Repo: https://github.com/mneyshtadt-stack/Basketry (public, branch `main`). Local folder is the same repo; `origin` points there.
-- Push: `git push` from this folder. The GitHub repo was created with a README, so the history was merged once.
+- Repo: https://github.com/mneyshtadt-stack/Basketry (public, branch `main`). Local folder is the same repo: `origin` points there, and `private` points to Basketry-private (see Location and backup).
+- Push: `git push origin main` and `git push private main` from this folder. The GitHub repo was created with a README, so the history was merged once.
 
 ## Run and test
 
@@ -49,7 +49,7 @@ v1 with Firebase sync: the list and saved orders live in one Firestore document,
 - Run: the page uses ES modules and a service worker, so it must be served over HTTP, not opened as a file:
   - `npm start` (runs `npx serve .`), or
   - `npx http-server .`, or
-  - the "basketry" preview in the workspace `.claude/launch.json` (`python -m http.server 8766 --directory GroceryApp`, run from the workspace folder).
+  - the "basketry" preview in the workspace `.claude/launch.json` (`python -m http.server 8766 --directory C:/Dev/GroceryApp`).
 - The join screen hides the list until a family code is entered, so a local check of the list layout needs a family code or a mock row built in the browser console.
 - Open the URL on a phone, then "Add to Home Screen" to install it.
 
