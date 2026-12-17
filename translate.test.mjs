@@ -169,6 +169,11 @@ test('pepper Hebrew label maps to English bell pepper', () => {
   assert.equal(groupOf('bell pepper'), 'Vegetables');
 });
 
+test('paper towels Hebrew label maps to English paper towels', () => {
+  assert.deepEqual(bilingual('מגבות נייר'), { name: 'paper towels', he: 'מגבות נייר' });
+  assert.equal(groupOf('paper towels'), 'Household');
+});
+
 test('tissue Hebrew label maps to English tissue', () => {
   assert.deepEqual(bilingual('טישו'), { name: 'tissue', he: 'טישו' });
   assert.equal(groupOf('tissue'), 'Household');

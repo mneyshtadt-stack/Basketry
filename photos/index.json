@@ -342,6 +342,13 @@
     "artist": "project owner",
     "licence": "Owner's own photo"
   },
+  "paper towels": {
+    "file": "paper-towels-own.png",
+    "title": "Paper towels (owner's own photo)",
+    "page": "",
+    "artist": "project owner",
+    "licence": "Owner's own photo"
+  },
   "tissue": {
     "file": "tissue-own.png",
     "title": "Tissue (owner's own photo)",
