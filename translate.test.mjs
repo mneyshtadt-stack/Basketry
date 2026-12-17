@@ -164,6 +164,11 @@ test('mozzarella sticks Hebrew label maps to English mozzarella sticks', () => {
   assert.deepEqual(bilingual('אצבעות מוצרלה'), { name: 'mozzarella sticks', he: 'אצבעות מוצרלה' });
 });
 
+test('tissue Hebrew label maps to English tissue', () => {
+  assert.deepEqual(bilingual('טישו'), { name: 'tissue', he: 'טישו' });
+  assert.equal(groupOf('tissue'), 'Household');
+});
+
 test('bamba Hebrew label maps to English bamba (peanut puffs)', () => {
   assert.deepEqual(bilingual('במבה'), { name: 'bamba (peanut puffs)', he: 'במבה' });
   assert.equal(groupOf('bamba (peanut puffs)'), 'Pantry');
