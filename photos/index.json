@@ -342,6 +342,13 @@
     "artist": "project owner",
     "licence": "Owner's own photo"
   },
+  "tissue": {
+    "file": "tissue-own.png",
+    "title": "Tissue (owner's own photo)",
+    "page": "",
+    "artist": "project owner",
+    "licence": "Owner's own photo"
+  },
   "bamba (peanut puffs)": {
     "file": "bamba-own.png",
     "title": "Bamba (Peanut Puffs) (owner's own photo)",

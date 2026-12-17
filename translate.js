@@ -18,7 +18,7 @@ export const HE_TO_EN = {
   'מיץ': 'juice', 'סודה': 'soda water', 'ריגטוני': 'rigatoni pasta', 'ברוקולי': 'broccoli', 'תערובת אגוזים': 'mixed nuts', 'אצבעות מוצרלה': 'mozzarella sticks', 'אגס': 'pear', 'שוקולד חלב': 'milk chocolate', 'שוקולד מריר': 'dark chocolate', 'סילאן': 'date honey', 'במבה': 'bamba (peanut puffs)','שמנת מתוקה': 'whipping cream', 'גבינה מגורדת': 'grated cheese', 'גריסי פנינה': 'pearl barley', 'רסק עגבניות': 'tomato paste', 'ויטמינצ\'יק פטל': 'raspberry syrup', 'פריכיות תירס': 'corn thins', 'פטל': 'raspberry', 'לברק': 'sea bass (branzino fish)', 'גבינת בוראטה': 'burrata cheese', 'תה אינגליש ברקפסט': 'english breakfast tea', 'חלה קטנה': 'small challah', 'כרובית': 'cauliflower', 'דניס': 'dorade (sea bream fish)', 'אשכולית': 'grapefruit', 'שקדי מרק': 'soup croutons', 'צ\'יפס קפוא': 'frozen french fries', 'אצות': 'sushi nori', 'דפי אורז': 'rice paper', 'פתריות': 'mushrooms', 'פטריות': 'mushrooms', 'נמס בכוס מרק': 'cup-a-soup', 'קולה': 'cola', 'עוגיות': 'cookie', 'ביסקוויטים': 'biscuit',
   'שוקולד': 'chocolate', 'חטיף': 'snack', 'קטשופ': 'ketchup', 'מיונז': 'mayonnaise',
   'חומוס': 'hummus', 'טחינה': 'tahini', 'זיתים': 'olive', 'סבון': 'soap',
-  'נייר טואלט': 'toilet paper', 'שמפו': 'shampoo', 'משחת שיניים': 'toothpaste',
+  'נייר טואלט': 'toilet paper', 'טישו': 'tissue', 'שמפו': 'shampoo', 'משחת שיניים': 'toothpaste',
   'אבקת כביסה': 'laundry detergent', 'סוללות': 'batteries', 'רוטב צ\'ילי מתוק': 'sweet chili sauce',
   'פיצה': 'pizza', 'פיצה קפואה': 'frozen pizza',
   'אפרסק': 'peach', 'אפרסקים': 'peach', 'קיווי': 'kiwi', 'ג\'ינג\'ר': 'ginger', 'מקרל': 'mackerel', 'קישואים': 'courgette', 'זוקיני': 'zucchini', 'ברמונדי': 'barramundi (sea bass fish)', 'שמנת לבישול': 'cooking cream', 'רימונים': 'pomegranate', 'רימון': 'pomegranate', 'פירורי לחם': 'breadcrumbs', 'פטה כבשים': 'feta sheep cheese', 'פטה כבשים 20% פיראוס': 'feta sheep cheese', 'כבד עוף': 'chicken liver', 'כבד עןף': 'chicken liver', 'כבד בקר': 'beef liver',
@@ -67,7 +67,7 @@ export const GROUP_FOR = {
   'Pantry': ['rice', 'rice paper', 'sushi nori', 'mixed nuts', 'milk chocolate', 'dark chocolate', 'date honey', 'bamba (peanut puffs)', 'pearl barley', 'tomato paste', 'corn thins', 'english breakfast tea', 'pasta', 'rigatoni pasta', 'soup croutons', 'cup-a-soup', 'breadcrumbs', 'buckwheat', 'chia seed', 'baking soda', 'flour', 'sugar', 'salt', 'granulated garlic', 'oil', 'olive oil', 'ketchup', 'sweet chili sauce', 'mayonnaise', 'hummus', 'tahini', 'olive', 'cookie', 'biscuit', 'chocolate', 'snack', 'coffee', 'tea'],
   'Frozen': ['frozen french fries', 'frozen pizza', 'pizza', 'ice cream'],
   'Drinks': ['water', 'soda water', 'juice', 'cola', 'raspberry syrup'],
-  'Household': ['soap', 'toilet paper', 'shampoo', 'toothpaste', 'laundry detergent', 'batteries', 'dishwasher pods'],
+  'Household': ['soap', 'toilet paper', 'tissue', 'shampoo', 'toothpaste', 'laundry detergent', 'batteries', 'dishwasher pods'],
 };
 
 // One name per English product: 'סלרי' and a second label for the same product both give celery, so only the first is kept.
