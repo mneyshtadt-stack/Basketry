@@ -102,7 +102,7 @@ export const ICON_FOR = {
   'orange': 'photos/orange-own.jpg',
   'parsley': 'photos/parsley.jpg',
   'pasta': 'photos/pasta.jpg',
-  'pepper': 'photos/pepper.jpg',
+  'bell pepper': 'photos/bell-pepper-own.png',
   'pita': 'photos/pita.jpg',
   'pizza': 'photos/pizza.jpg',
   'potato': 'photos/potato-own.jpg',

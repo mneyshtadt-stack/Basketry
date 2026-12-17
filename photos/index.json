@@ -118,12 +118,12 @@
     "artist": "DeFacto",
     "licence": "CC BY-SA 4.0"
   },
-  "pepper": {
-    "file": "pepper.jpg",
-    "title": "Baby Bell pepper ''Capsicum annuum'' .jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Baby_Bell_pepper_%27%27Capsicum_annuum%27%27_.jpg",
-    "artist": "Brocken Inaglory",
-    "licence": "CC BY-SA 3.0"
+  "bell pepper": {
+    "file": "bell-pepper-own.png",
+    "title": "Bell pepper (owner's own photo)",
+    "page": "",
+    "artist": "project owner",
+    "licence": "Owner's own photo"
   },
   "avocado": {
     "file": "avocado.jpg",
