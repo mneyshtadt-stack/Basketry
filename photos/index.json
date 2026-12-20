@@ -342,6 +342,13 @@
     "artist": "project owner",
     "licence": "Owner's own photo"
   },
+  "martini rosso": {
+    "file": "martini-rosso-own.png",
+    "title": "Martini Rosso (owner's own photo)",
+    "page": "",
+    "artist": "project owner",
+    "licence": "Owner's own photo"
+  },
   "paper towels": {
     "file": "paper-towels-own.png",
     "title": "Paper towels (owner's own photo)",

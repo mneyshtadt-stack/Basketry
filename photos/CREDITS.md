@@ -136,6 +136,7 @@ This work was made by Masum-al-Hasan Rocky and released under the license(s) sta
 - **sushi nori** - Sushi nori (owner's own photo), project owner, Owner's own photo
 - **mixed nuts** - Mixed nuts (owner's own photo), project owner, Owner's own photo
 - **mozzarella sticks** - Mozzarella sticks (owner's own photo), project owner, Owner's own photo
+- **martini rosso** - Martini Rosso (owner's own photo), project owner, Owner's own photo
 - **paper towels** - Paper towels (owner's own photo), project owner, Owner's own photo
 - **tissue** - Tissue (owner's own photo), project owner, Owner's own photo
 - **bamba (peanut puffs)** - Bamba (Peanut Puffs) (owner's own photo), project owner, Owner's own photo

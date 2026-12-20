@@ -4,6 +4,7 @@ export const ICON_FOR = {
   'dishwasher pods': 'photos/dishwasher-pods-own.jpg',
   'tissue': 'photos/tissue-own.png',
   'paper towels': 'photos/paper-towels-own.png',
+  'martini rosso': 'photos/martini-rosso-own.png',
   'granulated garlic': 'photos/granulated-garlic-own.png',
   'red cabbage': 'photos/red-cabbage-own.jpg',
   'white cabbage': 'photos/white-cabbage-own.jpg',
