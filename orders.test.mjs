@@ -42,6 +42,14 @@ test('ordersByMonth groups newest-first orders by month', () => {
   assert.deepEqual(ordersByMonth(orders).map(g => [g.month, g.orders.length]), [['2026-10', 2], ['2026-09', 1]]);
 });
 
+test('saveOrder dates an order by the local day, not the UTC day', t => {
+  const zone = process.env.TZ;
+  process.env.TZ = 'Asia/Jerusalem';
+  t.after(() => { if (zone === undefined) delete process.env.TZ; else process.env.TZ = zone; });
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-22T22:30:00Z') }); // 00:30 on the 23rd in Israel
+  assert.equal(saveOrder([], addItem([], 'Milk'))[0].date, '2026-12-23');
+});
+
 test('saveOrder ignores an empty list', () => {
   assert.equal(saveOrder([], []).length, 0);
 });
