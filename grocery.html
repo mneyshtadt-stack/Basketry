@@ -255,6 +255,8 @@
   let items = [];
   let orders = [];
   let loaded = false; // true once the family document has arrived from Firestore
+  let status = 'Loading the family list… The first time on a phone this needs a connection.'; // shown until loaded
+  let lastSnapshot = ''; // skips redraws when only the sync state changed
   let view = ''; // '' = current list, otherwise an order id
   let pendingDelete = ''; // order id waiting for a second tap to delete
   let sideQuery = ''; // item name typed in the sidebar search (all orders, not limited to the newest 12)
@@ -309,8 +311,8 @@
 
   const nameInput = addForm.elements.name;
   const addBtn = addForm.querySelector('button');
-  // Add stays disabled until there is a name to add.
-  const syncAdd = () => { addBtn.disabled = !nameInput.value.trim(); };
+  // Add stays disabled until the list has loaded (earlier items would be lost) and there is a name to add.
+  const syncAdd = () => { addBtn.disabled = !loaded || !nameInput.value.trim(); };
   syncAdd();
   const suggestEl = document.getElementById('suggest');
   nameInput.addEventListener('focus', showSuggestions);
@@ -531,8 +533,8 @@
     if (shown.length === 0) {
       const p = document.createElement('p');
       p.className = 'empty';
-      p.textContent = readOnly ? 'This order is empty.' : 'Nothing on the list yet.';
-      if (!readOnly) p.append(Object.assign(document.createElement('small'), { textContent: 'Add your first item above to start.' }));
+      p.textContent = readOnly ? 'This order is empty.' : loaded ? 'Nothing on the list yet.' : status;
+      if (!readOnly && loaded) p.append(Object.assign(document.createElement('small'), { textContent: 'Add your first item above to start.' }));
       listEl.append(p);
     }
     // Items saved as "Other" before a product was in the groups are regrouped from their name.
@@ -753,17 +755,26 @@
   render();
 
   // Sign in anonymously, then keep the page in step with the family document on every phone.
+  function connectionFailed(err) {
+    console.error('Connection failed', err);
+    status = 'Could not connect to the family list. Check the connection and reload.';
+    render();
+  }
+  // includeMetadataChanges: without it, the server confirming that a new family has no list yet is never reported.
   signInAnonymously(auth)
-    .then(() => onSnapshot(ref, snap => {
+    .then(() => onSnapshot(ref, { includeMetadataChanges: true }, snap => {
       const data = snap.data();
+      // Offline with no local copy also looks empty; only the server can say the family has no list yet.
+      if (!data && snap.metadata.fromCache) return;
+      const seen = JSON.stringify(data ?? null);
+      if (loaded && seen === lastSnapshot) return;
+      lastSnapshot = seen;
       if (data) { items = data.items ?? []; orders = data.orders ?? []; }
       loaded = true;
+      syncAdd();
       render();
-    }))
-    .catch(err => {
-      console.error('Connection failed', err);
-      countEl.textContent = 'Could not connect to the family list';
-    });
+    }, connectionFailed))
+    .catch(connectionFailed);
 
   // Offline support: cache the app shell.
   if ('serviceWorker' in navigator) {
