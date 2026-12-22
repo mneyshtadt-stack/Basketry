@@ -5,9 +5,14 @@ function newId() {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 }
 
+// Today on this device as yyyy-mm-dd (the Swedish format); toISOString would give yesterday just after midnight in Israel.
+function localToday() {
+  return new Date().toLocaleDateString('sv-SE');
+}
+
 // Snapshots the current items as a new order, newest first. Empty lists are not saved.
 // Bought (done) flags are kept so the order shows what was bought; ids are not.
-export function saveOrder(orders, items, date = new Date().toISOString().slice(0, 10)) {
+export function saveOrder(orders, items, date = localToday()) {
   if (items.length === 0) return orders;
   const snapshot = items.map(({ id, ...kept }) => kept);
   return [{ id: newId(), date, items: snapshot }, ...orders];
@@ -61,7 +66,7 @@ export function ordersByYear(orders) {
 }
 
 // Splits orders into those dated within the last `days` days (today included) and the older ones; dates are yyyy-mm-dd.
-export function splitRecent(orders, today = new Date().toISOString().slice(0, 10), days = 7) {
+export function splitRecent(orders, today = localToday(), days = 7) {
   const cutoff = new Date(Date.parse(today) - days * 864e5).toISOString().slice(0, 10);
   return { recent: orders.filter(o => o.date >= cutoff), earlier: orders.filter(o => o.date < cutoff) };
 }

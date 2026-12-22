@@ -633,7 +633,8 @@
         priceBtn.textContent = 'Getting prices…';
         try {
           const res = await fetchPrices({ names: order.items.filter(i => i.done).map(englishName) });
-          order.shufersal = res.data.prices;
+          // Look the order up again: a sync during the lookup replaces the order objects.
+          orders = orders.map(o => (o.id === order.id ? { ...o, shufersal: res.data.prices } : o));
           persist();
           render();
         } catch (err) {
