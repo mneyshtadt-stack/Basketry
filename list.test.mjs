@@ -1,7 +1,7 @@
 // Run with: node --test
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { addItem, toggleItem, removeItem, setQty, clearDone, groupByCategory, suggestNames, suggestMatches, displayName } from './list.js';
+import { addItem, toggleItem, removeItem, setQty, clearDone, groupByCategory, suggestNames, suggestMatches, displayName, cleanCode, codeStep } from './list.js';
 
 test('displayName shows the Hebrew in brackets when known', () => {
   assert.equal(displayName({ name: 'Potatoes', he: 'תפוחי אדמה' }), 'Potatoes [תפוחי אדמה]');
@@ -111,4 +111,19 @@ test('addItem stores when a new item was added', () => {
   const [item] = addItem([], 'Milk', 'Dairy & Eggs', 1, '', 'Dana');
   assert.equal(item.by, 'Dana');
   assert.ok(Date.parse(item.at) >= before);
+});
+
+test('cleanCode ignores case, spaces around and slashes', () => {
+  assert.equal(cleanCode('  Cohen/Home '), 'cohen-home');
+});
+
+test('codeStep never moves a list onto a code that is in use', () => {
+  const list = { items: [], orders: [] };
+  assert.equal(codeStep('old', 'old', list, true), 'same');
+  assert.equal(codeStep('green-lemon-42', 'old', undefined, true), 'move');
+  assert.equal(codeStep('green-lemon-42', 'old', list, true), 'join');
+  assert.equal(codeStep('green-lemon-42', 'old', { ...list, moved: true }, true), 'retired');
+  assert.equal(codeStep('old', 'old', { ...list, moved: true }, false), 'retired');
+  assert.equal(codeStep('short', 'old', undefined, true), 'short');
+  assert.equal(codeStep('green-lemon-42', 'old', undefined, false), 'missing');
 });

@@ -66,3 +66,18 @@ export function groupByCategory(items) {
     .map(category => ({ category, items: items.filter(i => i.category === category) }))
     .filter(g => g.items.length > 0);
 }
+
+// Family code as stored: trimmed, lower case, no slash (Firestore uses the code as a document name).
+export function cleanCode(text) {
+  return String(text ?? '').trim().toLowerCase().replace(/\//g, '-');
+}
+
+// What entering a new family code should do. `target` is the document under that code (undefined if none);
+// `canMove` is false when this phone has no list of its own to move.
+export function codeStep(code, current, target, canMove) {
+  if (target?.moved) return 'retired';
+  if (code === current) return 'same';
+  if (target) return 'join';
+  if (!canMove) return 'missing';
+  return code.length < 10 ? 'short' : 'move';
+}

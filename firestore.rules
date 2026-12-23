@@ -5,7 +5,9 @@ service cloud.firestore {
     // The family code is the only secret: anyone who knows it can use that list.
     match /families/{family} {
       // No list and no delete: listing would reveal every family code, and the app never deletes a list.
-      allow get, create, update: if request.auth != null;
+      allow get, create: if request.auth != null;
+      // A code the family has moved away from stays empty, even if a phone sends old offline edits later.
+      allow update: if request.auth != null && !('moved' in resource.data);
     }
   }
 }
