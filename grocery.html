@@ -98,7 +98,7 @@
   .row .avatar { width: 56px; height: 56px; font-size: .9rem; background: var(--accent-soft); color: var(--accent); }
   .avatar.pic { background: none; object-fit: cover; }
   .list-pic { width: 56px; height: 56px; flex: none; border-radius: 50%; object-fit: cover; cursor: zoom-in; }
-  dialog.zoom { border: 0; padding: 0; background: transparent; max-width: 92vw; max-height: 92vh; }
+  dialog.zoom { cursor: zoom-out; border: 0; padding: 0; background: transparent; max-width: 92vw; max-height: 92vh; }
   dialog.zoom::backdrop { background: rgba(0, 0, 0, .75); }
   dialog.zoom img { display: block; max-width: 92vw; max-height: 85vh; border-radius: var(--radius); }
   .row .arrow { margin-left: auto; background: none; border: 0; color: var(--muted); font-size: 1.1rem; padding: 4px 8px; }
@@ -108,15 +108,17 @@
   li:first-child { border-top: 0; }
   li label { flex: 1; min-width: 0; display: flex; gap: 12px; align-items: center; cursor: pointer; min-height: 44px; }
   li label span { min-width: 0; overflow-wrap: anywhere; font-weight: 500; }
-  li.done .txt span { text-decoration: line-through; color: var(--muted); }
+  li.done .txt span { color: var(--muted); }
+  li.done .txt > span:first-child { text-decoration: line-through; }
   li.done .list-pic { opacity: .45; }
   .qty { color: var(--accent); background: var(--accent-soft); font-weight: 600; font-size: .85rem; border-radius: 999px; padding: 3px 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .qty input { width: 2.4em; border: 0; background: transparent; color: inherit; font: inherit; text-align: center; padding: 0; }
   .steps { display: none; }
   @media (hover: none) and (pointer: coarse) {
     .qty { display: inline-flex; align-items: center; }
+    .qty input { font-size: 16px; width: 2em; }
     .steps { display: inline-flex; flex-direction: column; margin-left: 2px; }
-    .steps button { min-height: 0; height: 22px; width: 30px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--accent); font-size: .7rem; line-height: 1; }
+    .steps button { min-height: 0; height: 28px; width: 36px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--accent); font-size: .7rem; line-height: 1; }
     .steps button:active { background: var(--card); }
   }
   .txt { display: flex; flex-direction: column; min-width: 0; }
@@ -130,10 +132,12 @@
   @media (max-width: 480px) {
     .bar { flex-wrap: wrap; }
     .bar #view { flex: 1 1 100%; }
-    li { flex-wrap: wrap; gap: 8px; padding: 8px 4px 8px 10px; }
+    li { flex-wrap: wrap; gap: 8px; padding: 8px 2px 8px 10px; }
     .list-pic { width: 44px; height: 44px; }
-    .qty { padding: 3px 8px; }
-    li button.ghost { padding: 0 6px; }
+    .qty { padding: 0 2px 0 8px; }
+    .qty:last-child { padding-right: 8px; margin-right: 8px; } /* saved orders have no remove button */
+    li button.ghost { padding: 0; width: 36px; }
+    .seg button { padding: 0 4px; white-space: nowrap; }
     .add-row { grid-template-columns: minmax(0, 1fr) 72px; }
     .add-row select { grid-row: 1; grid-column: 1; max-width: none; width: 100%; min-height: 48px; }
     .add-row input[name="qty"] { grid-row: 1; grid-column: 2; width: 100%; min-height: 48px; font-size: 1.05rem; }
@@ -142,6 +146,11 @@
     .order-actions { flex-wrap: wrap; }
     .order-actions button { flex: 1 1 100%; }
     .order-actions button.ghost { flex: 1 1 100%; }
+  }
+  /* Very narrow phones: the quantity and remove buttons move under the name. */
+  @media (max-width: 360px) {
+    li { justify-content: flex-end; }
+    li label { flex: 1 1 100%; }
   }
 </style>
 </head>
@@ -173,6 +182,7 @@
   </div>
   <div class="bar" id="orders-bar" hidden>
     <button class="ghost" id="more-orders" type="button"></button>
+    <span class="order-meta" id="search-result" role="status"></span>
   </div>
   <form id="join" hidden>
     <p class="join-title">Join your family list</p>
@@ -276,6 +286,7 @@
   const ordersBar = document.getElementById('orders-bar');
   const orderSearch = document.getElementById('order-search');
   const moreBtn = document.getElementById('more-orders');
+  const searchResult = document.getElementById('search-result');
   let group = ''; // '' = all groups, otherwise a group name
   const groupEl = document.getElementById('group');
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
@@ -502,9 +513,11 @@
     }
     viewEl.value = findOrder(orders, view) ? view : '';
     view = viewEl.value;
-    ordersBar.hidden = view === '' || orders.length === 0;
     moreBtn.hidden = orderQuery !== '' || orders.length <= 12;
     moreBtn.textContent = showAllOrders ? 'Show fewer orders' : `Show ${recentOrders(orders).older.length} older orders`;
+    const found = searchOrders(orders, orderQuery).length;
+    searchResult.textContent = !orderQuery ? '' : found ? `${found} ${found === 1 ? 'order matches' : 'orders match'}. Pick one in the menu above.` : `No saved order contains "${orderQuery}".`;
+    ordersBar.hidden = view === '' || (moreBtn.hidden && !orderQuery);
   }
 
   // Desktop sidebar: the current list, the saved orders by month (click to open one), and the family code.
@@ -528,6 +541,7 @@
     };
     // Orders from the last 7 days come first; older ones are grouped by year, each year a fold.
     const { recent, earlier } = splitRecent(sidebarOrders());
+    const none = sideQuery && searchOrders(orders, sideQuery).length === 0 ? [sideLabel('No matching orders')] : [];
     const parts = recent.length ? [sideLabel('Last 7 days'), ...recent.map(orderButton)] : [];
     for (const { year, orders: list } of ordersByYear(earlier)) {
       const open = yearOpen(year);
@@ -544,7 +558,7 @@
       head.addEventListener('click', () => { setYearOpen(year, !open); renderSidebar(); });
       parts.push(head, ...(open ? list.map(orderButton) : []));
     }
-    document.getElementById('side-orders').replaceChildren(...parts);
+    document.getElementById('side-orders').replaceChildren(...none, ...parts);
     document.getElementById('side-family').textContent = family;
   }
 
@@ -563,6 +577,9 @@
     saveBtn.disabled = items.length === 0;
     saveBtn.hidden = view !== '' || items.length === 0;
 
+    // The rows are rebuilt below; remember which control had the focus so it can be given back.
+    const heldRow = listEl.contains(document.activeElement) ? document.activeElement.closest('li[data-id]') : null;
+    const held = heldRow && { id: heldRow.dataset.id, at: [...heldRow.querySelectorAll('input, button')].indexOf(document.activeElement) };
     listEl.replaceChildren();
     if (shown.length === 0) {
       const p = document.createElement('p');
@@ -578,6 +595,7 @@
       const ul = document.createElement('ul');
       for (const item of group.items) {
         const li = document.createElement('li');
+        if (!readOnly) li.dataset.id = item.id;
         li.className = item.done && !readOnly ? 'done' : '';  // saved orders show the checkbox only, no strike-through
 
         const label = document.createElement('label');
@@ -647,6 +665,10 @@
         ul.append(li);
       }
       listEl.append(h, ul);
+    }
+    if (held) {
+      const row = [...listEl.querySelectorAll('li[data-id]')].find(li => li.dataset.id === held.id);
+      row?.querySelectorAll('input, button')[held.at]?.focus({ preventScroll: true });
     }
 
     if (readOnly) {
@@ -782,6 +804,7 @@
     if (!e.target.classList.contains('list-pic')) return;
     e.preventDefault();
     zoomImg.src = e.target.src;
+    zoomImg.alt = e.target.closest('li').querySelector('.txt span').textContent;
     zoom.showModal();
   });
   zoom.addEventListener('click', () => zoom.close());
