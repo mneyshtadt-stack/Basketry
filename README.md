@@ -42,7 +42,7 @@ Basketry is a grocery list the whole family shares. Everyone who joins with the 
 2. Enter your **family code** and **your name**. Everyone in the family uses the same code.
 3. Install it: in Chrome choose **Add to Home screen**; in Safari tap **Share → Add to Home Screen**.
 
-> The family code is the key to your list: anyone who knows it can read and edit that list. Pick something that isn't easy to guess.
+> The family code is the key to your list: anyone who knows it can read and edit that list. Pick something that isn't easy to guess. To change it later, tap **Family code**: the list and saved orders move to the new code, and everyone else enters it once.
 
 ## How it works
 

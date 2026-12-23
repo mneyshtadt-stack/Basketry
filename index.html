@@ -70,7 +70,7 @@
     body:not(.joining) main { max-width: 1100px; display: grid; grid-template-columns: 260px minmax(0, 1fr); column-gap: 32px; align-items: start; }
     main > aside.side { display: flex; flex-direction: column; gap: 20px; grid-row: 1 / span 30; position: sticky; top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 16px; box-shadow: var(--shadow); }
     main > :not(aside.side) { grid-column: 2; min-width: 0; }
-    body:not(.joining) main > h1 { display: none; }
+    body:not(.joining) main > h1, main > #family-open { display: none; }
   }
   .side-brand { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; }
   .side-label { font-size: 12px; font-weight: 600; letter-spacing: .05em; color: var(--muted); margin-bottom: 6px; }
@@ -79,8 +79,6 @@
   .side-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
   .side-sub { font-size: 13px; color: var(--muted); margin-top: -12px; }
   .side-foot { margin-top: auto; font-size: 13px; color: var(--muted); }
-  .side-foot summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
-  .side-foot span { display: block; word-break: break-all; }
   .side-item small { display: block; font-size: .8rem; font-weight: 400; color: var(--muted); margin-top: 2px; }
   .side-year { display: flex; justify-content: space-between; align-items: center; width: 100%; background: transparent; color: var(--muted); border: 0; border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 700; text-align: left; }
   .side-year:hover { background: var(--bg); }
@@ -98,6 +96,14 @@
   .row .avatar { width: 56px; height: 56px; font-size: .9rem; background: var(--accent-soft); color: var(--accent); }
   .avatar.pic { background: none; object-fit: cover; }
   .list-pic { width: 56px; height: 56px; flex: none; border-radius: 50%; object-fit: cover; cursor: zoom-in; }
+  dialog.family { width: min(420px, 92vw); border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--fg); padding: 20px; }
+  dialog.family::backdrop { background: rgba(0, 0, 0, .5); }
+  dialog.family h2 { margin: 0; font-size: 1.2rem; text-transform: none; letter-spacing: 0; color: var(--fg); }
+  dialog.family form { flex-direction: column; gap: 12px; margin: 0; }
+  dialog.family p { margin: 0; overflow-wrap: anywhere; }
+  dialog.family label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+  #family-open { display: block; margin: 12px auto 0; }
+  .joining #family-open { display: none; }
   dialog.zoom { cursor: zoom-out; border: 0; padding: 0; background: transparent; max-width: 92vw; max-height: 92vh; }
   dialog.zoom::backdrop { background: rgba(0, 0, 0, .75); }
   dialog.zoom img { display: block; max-width: 92vw; max-height: 85vh; border-radius: var(--radius); }
@@ -168,7 +174,7 @@
       <input type="search" id="side-search" class="side-search" placeholder="Search by item" aria-label="Search saved orders by item">
       <div id="side-orders"></div>
     </div>
-    <details class="side-foot"><summary>Show family code</summary><span id="side-family"></span></details>
+    <button class="ghost side-foot" id="side-family" type="button">Family code</button>
   </aside>
   <h1><img src="icon.svg" alt="" width="36" height="36" style="vertical-align: middle; margin-right: 8px;">Basketry <small style="font-weight: normal; color: var(--muted); font-size: .95rem;">Family Groceries · רשימת קניות</small></h1>
   <div class="seg" role="tablist" aria-label="Current list or saved orders">
@@ -187,7 +193,7 @@
   <form id="join" hidden>
     <p class="join-title">Join your family list</p>
     <p class="join-hint">Everyone who types the same family code shares one list. You only do this once on each phone.</p>
-    <input name="code" placeholder="Family code, e.g. cohen-home" autocomplete="off" required>
+    <input name="code" placeholder="Family code, e.g. green-lemon-42" autocomplete="off" required>
     <input name="who" placeholder="Your name (shown on items you add)" autocomplete="name" required>
     <button type="submit">Join list</button>
   </form>
@@ -207,16 +213,27 @@
     <button class="ghost" id="clear" type="button">Clear checked</button>
     <span class="qty" id="count"></span>
   </footer>
+  <button class="ghost" id="family-open" type="button">Family code</button>
 </main>
+<dialog class="family" id="family" aria-labelledby="family-title">
+  <form id="family-form">
+    <h2 id="family-title">Family code</h2>
+    <p>Your code: <strong id="family-now"></strong></p>
+    <label>Change to <input name="code" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
+    <p class="order-meta" id="family-msg" role="status"></p>
+    <button type="submit" id="family-go">Continue</button>
+    <button class="ghost" type="button" id="family-close">Close</button>
+  </form>
+</dialog>
 <dialog class="zoom" id="zoom"><img id="zoom-img" alt=""></dialog>
 <script type="module">
-  import { addItem, toggleItem, removeItem, setQty, clearDone, groupByCategory, suggestNames, suggestMatches, CATEGORIES } from './list.js';
+  import { addItem, toggleItem, removeItem, setQty, clearDone, groupByCategory, suggestNames, suggestMatches, cleanCode, codeStep, CATEGORIES } from './list.js';
   import { bilingual, HE_TO_EN, groupOf, GROUP_FOR, hebrewOf, uniqueByName } from './translate.js';
   import { ICON_FOR } from './icons.js';
   import { saveOrder, findOrder, copyOrderToList, deleteOrder, searchOrders, recentOrders, ordersByMonth, notBoughtCount, splitRecent, ordersByYear } from './orders.js';
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js';
   import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js';
-  import { initializeFirestore, persistentLocalCache, doc, onSnapshot, setDoc } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js';
+  import { initializeFirestore, persistentLocalCache, doc, onSnapshot, setDoc, getDocFromServer, runTransaction, waitForPendingWrites } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js';
   import { getFunctions, httpsCallable } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-functions.js';
 
   // Public project identifiers, not secrets. Access is controlled by the Firestore security rules.
@@ -245,7 +262,7 @@
     joinForm.elements.code.value = family;
     const got = await new Promise(resolve => joinForm.addEventListener('submit', e => {
       e.preventDefault();
-      resolve({ code: e.currentTarget.elements.code.value.trim().toLowerCase().replace(/\//g, '-'), who: e.currentTarget.elements.who.value.trim() });
+      resolve({ code: cleanCode(e.currentTarget.elements.code.value), who: e.currentTarget.elements.who.value.trim() });
     }, { once: true }));
     family = got.code;
     me = got.who;
@@ -559,7 +576,6 @@
       parts.push(head, ...(open ? list.map(orderButton) : []));
     }
     document.getElementById('side-orders').replaceChildren(...none, ...parts);
-    document.getElementById('side-family').textContent = family;
   }
 
   function render() {
@@ -809,6 +825,86 @@
   });
   zoom.addEventListener('click', () => zoom.close());
 
+  // Family code dialog: shows the code, and moves the whole list to a new code or joins one already in use.
+  const familyDialog = document.getElementById('family');
+  const familyForm = document.getElementById('family-form');
+  const familyMsg = document.getElementById('family-msg');
+  const familyGo = document.getElementById('family-go');
+  const FAMILY_HINT = 'Anyone who knows the code can change your list, so pick one that is hard to guess, such as three words and a number.';
+  let nextCode = null; // { code, step } once checked and waiting for the confirming tap
+  let moving = false;
+  function resetFamily(message = FAMILY_HINT) {
+    nextCode = null;
+    familyMsg.textContent = message;
+    familyGo.textContent = 'Continue';
+  }
+  function openFamily(message) {
+    document.getElementById('family-now').textContent = family;
+    familyForm.reset();
+    resetFamily(message);
+    if (!familyDialog.open) familyDialog.showModal();
+  }
+  // Firestore waits for a connection without end; give up after 10 seconds.
+  const inTime = promise => Promise.race([promise, new Promise((_, fail) => setTimeout(() => fail(new Error('No connection')), 10000))]);
+
+  async function checkCode(code) {
+    const target = await inTime(getDocFromServer(doc(db, 'families', code)));
+    const step = codeStep(code, family, target.data(), loaded);
+    const messages = {
+      same: 'That is already your code.',
+      retired: 'That code is no longer used. Enter a different one.',
+      missing: 'No list uses this code. Check the spelling.',
+      short: 'Use at least 10 characters, so the code is hard to guess.',
+      join: `A list with the code "${code}" already exists. Switch this phone to it?${loaded ? ` Your current list stays under "${family}".` : ''}`,
+      move: `Move your list and saved orders to "${code}"? "${family}" stops working, and everyone else has to enter the new code once.`,
+    };
+    resetFamily(messages[step]);
+    if (step !== 'join' && step !== 'move') return;
+    nextCode = { code, step };
+    familyGo.textContent = step === 'join' ? 'Switch to this list' : 'Move our list';
+  }
+
+  // Copies the list to the new code and empties the old one, both or neither.
+  async function moveFamily(code) {
+    await inTime(waitForPendingWrites(db)); // this phone's latest changes must be part of the move
+    await runTransaction(db, async tx => {
+      const target = doc(db, 'families', code);
+      const from = await tx.get(ref);
+      const to = await tx.get(target);
+      if (to.exists() || from.data()?.moved) throw new Error('The codes changed in the meantime');
+      tx.set(target, from.data() ?? { items: [], orders: [] });
+      tx.set(ref, { items: [], orders: [], moved: true });
+    });
+  }
+
+  familyForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (familyGo.disabled) return;
+    familyGo.disabled = true;
+    try {
+      if (!nextCode) {
+        await checkCode(cleanCode(familyForm.elements.code.value));
+      } else {
+        const { code, step } = nextCode;
+        moving = true;
+        if (step === 'move') await moveFamily(code);
+        try { localStorage.setItem('basketry.family', code); } catch { /* the join screen asks for it */ }
+        location.reload();
+        return;
+      }
+    } catch (err) {
+      console.error('Family code change failed', err);
+      moving = false;
+      resetFamily('That did not work, and your code was not changed. Check the connection and try again.');
+    }
+    familyGo.disabled = false;
+  });
+  familyForm.elements.code.addEventListener('input', () => resetFamily());
+  document.getElementById('family-close').addEventListener('click', () => { if (!moving) familyDialog.close(); });
+  // No leaving halfway through a move.
+  familyDialog.addEventListener('cancel', e => { if (moving) e.preventDefault(); });
+  for (const id of ['family-open', 'side-family']) document.getElementById(id).addEventListener('click', () => openFamily());
+
   render();
 
   // Sign in anonymously, then keep the page in step with the family document on every phone.
@@ -823,6 +919,18 @@
       const data = snap.data();
       // Offline with no local copy also looks empty; only the server can say the family has no list yet.
       if (!data && snap.metadata.fromCache) return;
+      if (data?.moved) {
+        if (moving) return; // this phone made the move and is about to reload
+        items = [];
+        orders = [];
+        view = '';
+        loaded = false; // nothing may be saved under the old code
+        status = 'Your family now uses a new code. Tap "Family code" and enter it.';
+        syncAdd();
+        render();
+        openFamily('Your family now uses a new code. Ask for it and enter it here.');
+        return;
+      }
       const seen = JSON.stringify(data ?? null);
       if (loaded && seen === lastSnapshot) return;
       lastSnapshot = seen;
