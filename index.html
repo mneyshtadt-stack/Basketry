@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2e7d32">
+<meta name="description" content="A shared family grocery list, in English and Hebrew. Works offline.">
 <title>Basketry · Family Groceries</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
@@ -18,6 +19,9 @@
     :root:not([data-theme="light"]) { --page: linear-gradient(160deg, #1a2614 0%, #121709 45%, #0f120d 100%); --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' fill='none' stroke='%2386d887' stroke-width='1.5' stroke-opacity='.10'%3E%3Cpath d='M28 50c18-26 46-26 60 0-18 26-46 26-60 0z'/%3E%3Ccircle cx='178' cy='58' r='24'/%3E%3Ccircle cx='178' cy='58' r='16'/%3E%3Cpath d='M30 186l52-30 10 17-52 30z'/%3E%3Cpath d='M120 150c10-12 30-12 40 0s-10 30-20 30-30-18-20-30z'/%3E%3C/svg%3E"); }
   }
   :root[data-theme="light"] { --page: linear-gradient(160deg, #dff0e2 0%, #f8f6ec 45%, #fffdf8 100%); --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' fill='none' stroke='%232e7d32' stroke-width='1.5' stroke-opacity='.12'%3E%3Cpath d='M28 50c18-26 46-26 60 0-18 26-46 26-60 0z'/%3E%3Ccircle cx='178' cy='58' r='24'/%3E%3Ccircle cx='178' cy='58' r='16'/%3E%3Cpath d='M30 186l52-30 10 17-52 30z'/%3E%3Cpath d='M120 150c10-12 30-12 40 0s-10 30-20 30-30-18-20-30z'/%3E%3C/svg%3E"); }
+  :root { color-scheme: light dark; --danger: #b3261e; }
+  :root[data-theme="light"] { color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --danger: #ffb4ab; } }
   [hidden] { display: none !important; }
   *, *::before, *::after { box-sizing: border-box; }
   body { margin: 0; background: var(--pattern) repeat, var(--page) fixed, var(--bg); color: var(--fg); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
@@ -43,8 +47,12 @@
   .add-row input[name="name"]::placeholder { font-weight: 700; color: var(--accent); opacity: 1; }
   .add-row input[name="qty"] { width: 40px; padding: 0 4px; text-align: center; }
   .add-row .pill button { flex: none; width: 44px; height: 44px; min-height: 0; padding: 0; border-radius: 50%; font-size: 1.6rem; line-height: 1; }
+  .add-row .pill input:focus-visible { outline: none; }
+  .add-row .pill:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
   .add-wrap { position: relative; margin-bottom: 14px; }
   #join { flex-wrap: wrap; }
+  #join input { flex: 1 1 100%; }
+  #join button { flex: 1; }
   .join-title { flex-basis: 100%; margin: 4px 0 0; font-size: 1.3rem; font-weight: 700; }
   .join-hint { flex-basis: 100%; margin: 0 0 4px; color: var(--muted); }
   .joining .seg, .joining .bar, .joining #orders-bar, .joining .add-wrap, .joining #list, .joining footer, .joining aside.side { display: none; }
@@ -56,26 +64,13 @@
   .order-meta { color: var(--muted); font-size: .9rem; margin-top: 2px; }
   .order-actions { display: flex; gap: 8px; margin-top: 12px; }
   .order-actions button { flex: 1; }
-  .order-actions button.ghost { flex: none; color: #b3261e; }
-  @media (max-width: 480px) {
-    .bar { flex-wrap: wrap; }
-    .bar #view { flex: 1 1 100%; }
-    li { flex-wrap: wrap; gap: 8px; padding: 8px 4px 8px 10px; }
-    .list-pic { width: 44px; height: 44px; }
-    .qty { padding: 3px 8px; }
-    li button.ghost { padding: 0 6px; }
-    .add-row { grid-template-columns: minmax(0, 1fr) 72px; }
-    .add-row select { grid-row: 1; grid-column: 1; max-width: none; width: 100%; min-height: 48px; }
-    .add-row input[name="qty"] { grid-row: 1; grid-column: 2; width: 100%; min-height: 48px; font-size: 1.05rem; }
-    .add-row .pill { grid-row: 2; grid-column: 1 / -1; min-height: 56px; }
-    .add-row input[name="name"] { font-size: 1.1rem; }
-  }
+  .order-actions button.ghost { flex: none; color: var(--danger); }
   aside.side { display: none; }
   @media (min-width: 900px) {
-    main { max-width: 1100px; display: grid; grid-template-columns: 260px minmax(0, 1fr); column-gap: 32px; align-items: start; }
+    body:not(.joining) main { max-width: 1100px; display: grid; grid-template-columns: 260px minmax(0, 1fr); column-gap: 32px; align-items: start; }
     main > aside.side { display: flex; flex-direction: column; gap: 20px; grid-row: 1 / span 30; position: sticky; top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 16px; box-shadow: var(--shadow); }
     main > :not(aside.side) { grid-column: 2; min-width: 0; }
-    main > h1 { display: none; }
+    body:not(.joining) main > h1 { display: none; }
   }
   .side-brand { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; }
   .side-label { font-size: 12px; font-weight: 600; letter-spacing: .05em; color: var(--muted); margin-bottom: 6px; }
@@ -113,7 +108,7 @@
   li:first-child { border-top: 0; }
   li label { flex: 1; min-width: 0; display: flex; gap: 12px; align-items: center; cursor: pointer; min-height: 44px; }
   li label span { min-width: 0; overflow-wrap: anywhere; font-weight: 500; }
-  li.done span { text-decoration: line-through; color: var(--muted); }
+  li.done .txt span { text-decoration: line-through; color: var(--muted); }
   li.done .list-pic { opacity: .45; }
   .qty { color: var(--accent); background: var(--accent-soft); font-weight: 600; font-size: .85rem; border-radius: 999px; padding: 3px 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .qty input { width: 2.4em; border: 0; background: transparent; color: inherit; font: inherit; text-align: center; padding: 0; }
@@ -127,11 +122,27 @@
   .txt { display: flex; flex-direction: column; min-width: 0; }
   .by { color: var(--muted); font-size: .8rem; font-weight: 400; }
   .he { white-space: nowrap; }
-  .nb { color: #b3261e; font-size: .8rem; font-weight: 600; }
+  .nb { color: var(--danger); font-size: .8rem; font-weight: 600; }
   .empty { color: var(--fg); text-align: center; padding: 44px 16px; line-height: 1.5; }
   .empty small { display: block; margin-top: 6px; font-size: .9rem; color: var(--muted); }
   footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
   #count { color: var(--muted); background: none; padding: 0; font-size: .9rem; font-variant-numeric: tabular-nums; }
+  @media (max-width: 480px) {
+    .bar { flex-wrap: wrap; }
+    .bar #view { flex: 1 1 100%; }
+    li { flex-wrap: wrap; gap: 8px; padding: 8px 4px 8px 10px; }
+    .list-pic { width: 44px; height: 44px; }
+    .qty { padding: 3px 8px; }
+    li button.ghost { padding: 0 6px; }
+    .add-row { grid-template-columns: minmax(0, 1fr) 72px; }
+    .add-row select { grid-row: 1; grid-column: 1; max-width: none; width: 100%; min-height: 48px; }
+    .add-row input[name="qty"] { grid-row: 1; grid-column: 2; width: 100%; min-height: 48px; font-size: 1.05rem; }
+    .add-row .pill { grid-row: 2; grid-column: 1 / -1; min-height: 56px; }
+    .add-row input[name="name"] { font-size: 1.1rem; }
+    .order-actions { flex-wrap: wrap; }
+    .order-actions button { flex: 1 1 100%; }
+    .order-actions button.ghost { flex: 1 1 100%; }
+  }
 </style>
 </head>
 <body class="joining">
@@ -150,7 +161,7 @@
     </div>
     <details class="side-foot"><summary>Show family code</summary><span id="side-family"></span></details>
   </aside>
-  <h1><img src="icon.svg" alt="" width="36" height="36" style="vertical-align: middle; margin-right: 8px;">Basketry <small style="font-weight: normal; color: var(--muted); font-size: .95rem;">· Family Groceries · רשימת קניות</small></h1>
+  <h1><img src="icon.svg" alt="" width="36" height="36" style="vertical-align: middle; margin-right: 8px;">Basketry <small style="font-weight: normal; color: var(--muted); font-size: .95rem;">Family Groceries · רשימת קניות</small></h1>
   <div class="seg" role="tablist" aria-label="Current list or saved orders">
     <button type="button" id="tab-current" role="tab" aria-controls="list">Current list</button>
     <button type="button" id="tab-orders" role="tab" aria-controls="list">Saved orders</button>
@@ -189,7 +200,7 @@
 </main>
 <dialog class="zoom" id="zoom"><img id="zoom-img" alt=""></dialog>
 <script type="module">
-  import { addItem, toggleItem, removeItem, setQty, clearDone, groupByCategory, suggestNames, suggestMatches, displayName, CATEGORIES } from './list.js';
+  import { addItem, toggleItem, removeItem, setQty, clearDone, groupByCategory, suggestNames, suggestMatches, CATEGORIES } from './list.js';
   import { bilingual, HE_TO_EN, groupOf, GROUP_FOR, hebrewOf, uniqueByName } from './translate.js';
   import { ICON_FOR } from './icons.js';
   import { saveOrder, findOrder, copyOrderToList, deleteOrder, searchOrders, recentOrders, ordersByMonth, notBoughtCount, splitRecent, ordersByYear } from './orders.js';
@@ -320,8 +331,8 @@
   function pickSuggestion(n) {
     nameInput.value = n;
     syncAdd();
-    suggestEl.hidden = true;
     nameInput.focus();
+    suggestEl.hidden = true; // after the focus, which opens it
   }
 
   // Bold the part of the name that matches what was typed.
@@ -362,8 +373,7 @@
       arrow.setAttribute('aria-label', `Use ${n}`);
       el.append(arrow);
     }
-    // mousedown, not click, so the pick lands before the input loses focus
-    el.addEventListener('mousedown', e => { e.preventDefault(); pickSuggestion(n); });
+    el.addEventListener('click', () => pickSuggestion(n));
     return el;
   }
 
@@ -388,12 +398,29 @@
     const tiles = document.createElement('div');
     tiles.className = 'tiles';
     tiles.append(...matches.slice(0, 3).map(n => suggestionEl(n, query, true)));
+    suggestEl.scrollTop = 0;
     suggestEl.replaceChildren(heading, tiles, ...matches.slice(3).map(n => suggestionEl(n, query, false)));
   }
   nameInput.addEventListener('input', () => { showSuggestions(); syncAdd(); });
   // Select the default "1" on focus so typing a number replaces it instead of appending.
   addForm.elements.qty.addEventListener('focus', e => e.target.select());
-  nameInput.addEventListener('blur', () => { suggestEl.hidden = true; });
+  // Pressing the mouse in the card keeps the focus in the box, so the card stays open for the click.
+  suggestEl.addEventListener('mousedown', e => e.preventDefault());
+  suggestEl.parentElement.addEventListener('focusout', e => { if (!suggestEl.contains(e.relatedTarget)) suggestEl.hidden = true; });
+  // Up and down arrows move between the box and the suggestions; Escape closes them.
+  suggestEl.parentElement.addEventListener('keydown', e => {
+    if (suggestEl.hidden || (e.target !== nameInput && !suggestEl.contains(e.target))) return;
+    if (e.key === 'Escape') {
+      nameInput.focus();
+      suggestEl.hidden = true;
+    } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      const picks = [...suggestEl.querySelectorAll('button')];
+      const at = picks.indexOf(e.target);
+      const next = e.key === 'ArrowDown' ? picks[at + 1] : picks.at(at === -1 ? -1 : at - 1);
+      (at === 0 && e.key === 'ArrowUp' ? nameInput : next ?? nameInput).focus();
+    } else return;
+    e.preventDefault();
+  });
 
   // The English name comes from the Hebrew label when it is known, so items saved earlier
   // (for example "Yellow onion [בצל יבש]") show the current English name.
@@ -433,9 +460,15 @@
     return orders.filter(o => shown.has(o) || o.id === view);
   }
 
-  // "2026-10-08 · 12 items · 5 not bought"
+  const itemCount = n => `${n} ${n === 1 ? 'item' : 'items'}`;
+  // "12 items · 5 not bought"
+  function orderCounts(o) {
+    return `${itemCount(o.items.length)}${notBoughtCount(o) ? ` · ${notBoughtCount(o)} not bought` : ''}`;
+  }
+
+  // "08/10/2026 · 12 items · 5 not bought"
   function orderLabel(o) {
-    return `${dmy(o.date)} · ${o.items.length} items${notBoughtCount(o) ? ` · ${notBoughtCount(o)} not bought` : ''}`;
+    return `${dmy(o.date)} · ${orderCounts(o)}`;
   }
 
   // Stored order dates are yyyy-mm-dd; show them as dd/mm/yyyy.
@@ -452,6 +485,7 @@
     const onOrders = view !== '';
     tabCurrent.textContent = `Current list (${items.length})`;
     tabOrders.textContent = `Saved orders (${orders.length})`;
+    tabOrders.disabled = orders.length === 0; // nothing to open yet
     tabCurrent.setAttribute('aria-selected', String(!onOrders));
     tabOrders.setAttribute('aria-selected', String(onOrders));
     viewEl.hidden = !onOrders;
@@ -487,7 +521,7 @@
       const date = document.createElement('span');
       date.textContent = dmy(o.date);
       const count = document.createElement('small');
-      count.textContent = `${o.items.length} items${notBoughtCount(o) ? ` · ${notBoughtCount(o)} not bought` : ''}`;
+      count.textContent = orderCounts(o);
       b.replaceChildren(date, count);
       b.addEventListener('click', () => { view = o.id; render(); });
       return b;
@@ -663,7 +697,7 @@
       date.textContent = dmy(order.date);
       const meta = document.createElement('div');
       meta.className = 'order-meta';
-      meta.textContent = `${order.items.length} items${notBoughtCount(order) ? ` · ${notBoughtCount(order)} not bought` : ''}`;
+      meta.textContent = orderCounts(order);
       const actions = document.createElement('div');
       actions.className = 'order-actions';
       actions.append(copy, priceBtn, del);
@@ -672,14 +706,14 @@
       if (order.shufersal) {
         const priced = order.items.filter(i => order.shufersal[englishName(i).toLowerCase()]?.found);
         const total = priced.reduce((sum, i) => sum + order.shufersal[englishName(i).toLowerCase()].avg * i.qty, 0);
-        pricesLine.textContent = priced.length ? `Shufersal: ₪${total.toFixed(2)} for ${priced.length} of ${order.items.length} items` : 'Shufersal: no prices found for these items';
+        pricesLine.textContent = priced.length ? `Shufersal: ₪${total.toFixed(2)} for ${priced.length} of ${itemCount(order.items.length)}` : 'Shufersal: no prices found for these items';
       }
       card.append(date, meta, pricesLine, actions);
       listEl.prepend(card);
       countEl.textContent = orderLabel(order);
     } else {
       const open = items.filter(i => !i.done).length;
-      countEl.textContent = `${items.length} items · ${open} to buy`;
+      countEl.textContent = `${itemCount(items.length)} · ${open} to buy`;
     }
   }
 
@@ -732,7 +766,6 @@
     e.preventDefault();
     const f = e.currentTarget;
     const { name, he } = bilingual(f.elements.name.value);
-    // shortcut: every new item lands in Other, no category picker, upgrade when the list gets long to sort by aisle
     update(addItem(items, name, groupOf(name), f.elements.qty.value, he, who));
     f.reset();
     syncAdd();
