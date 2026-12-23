@@ -73,7 +73,7 @@ functions/            Cloud Function for Shufersal prices
 
 ## Development
 
-Requirements: [Node.js](https://nodejs.org/) 18 or newer. There are no dependencies to install.
+Requirements: [Node.js](https://nodejs.org/) 20.11 or newer. There are no dependencies to install.
 
 ```bash
 npm test     # run the unit tests
