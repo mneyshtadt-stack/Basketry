@@ -26,6 +26,7 @@ Photos from Wikimedia Commons, each used under the licence listed. Images were r
 - **pomegranate** - Pomegranate (owner's own photo), project owner, Owner's own photo
 - **breadcrumbs** - Breadcrumbs (owner's own photo), project owner, Owner's own photo
 - **panko** - Panko (owner's own photo), project owner, Owner's own photo
+- **brown sugar** - Brown sugar (owner's own photo), project owner, Owner's own photo
 - **kiwi** - Kiwi (owner's own photo), project owner, Owner's own photo
 - **challah bread** - Challah (owner's own photo), project owner, Owner's own photo
 - **small challah** - Small challah (owner's own photo), project owner, Owner's own photo
