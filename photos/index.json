@@ -1091,6 +1091,13 @@
     "artist": "project owner",
     "licence": "Owner's own photo"
   },
+  "brown sugar": {
+    "file": "brown-sugar-own.jpg",
+    "title": "Brown sugar (owner's own photo)",
+    "page": "",
+    "artist": "project owner",
+    "licence": "Owner's own photo"
+  },
   "panko": {
     "file": "panko-own.jpg",
     "title": "Panko (owner's own photo)",
