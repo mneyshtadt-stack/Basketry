@@ -68,6 +68,7 @@ export const ICON_FOR = {
   'cooking cream': 'photos/cooking-cream-own.jpg',
   'pomegranate': 'photos/pomegranate-own.jpg',
   'breadcrumbs': 'photos/breadcrumbs-own.jpg',
+  'panko': 'photos/panko-own.jpg',
   'kiwi': 'photos/kiwi-own.jpg',
   'cheese': 'photos/cheese-own.jpg',
   'feta sheep cheese': 'photos/feta-sheep-cheese-own.jpg',
