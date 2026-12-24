@@ -637,11 +637,11 @@
     "licence": "CC0"
   },
   "sugar": {
-    "file": "sugar.jpg",
-    "title": "Würfelzucker -- 2018 -- 3564.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:W%C3%BCrfelzucker_--_2018_--_3564.jpg",
-    "artist": "Dietmar Rabich",
-    "licence": "CC BY-SA 4.0"
+    "file": "sugar-own.jpg",
+    "title": "Sugar (owner's own photo)",
+    "page": "",
+    "artist": "project owner",
+    "licence": "Owner's own photo"
   },
   "cola": {
     "file": "cola.jpg",

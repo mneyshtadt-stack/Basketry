@@ -120,7 +120,7 @@ export const ICON_FOR = {
   'soap': 'photos/soap.jpg',
   'soy milk': 'photos/soy-milk.jpg',
   'strawberry': 'photos/strawberry.jpg',
-  'sugar': 'photos/sugar.jpg',
+  'sugar': 'photos/sugar-own.jpg',
   'tahini': 'photos/tahini-own.jpg',
   'tea': 'photos/tea.jpg',
   'toilet paper': 'photos/toilet-paper.jpg',
