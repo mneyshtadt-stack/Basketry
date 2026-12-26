@@ -1098,6 +1098,13 @@
     "artist": "project owner",
     "licence": "Owner's own photo"
   },
+  "dijon mustard": {
+    "file": "dijon-mustard-own.jpg",
+    "title": "Dijon mustard (owner's own photo)",
+    "page": "",
+    "artist": "project owner",
+    "licence": "Owner's own photo"
+  },
   "panko": {
     "file": "panko-own.jpg",
     "title": "Panko (owner's own photo)",

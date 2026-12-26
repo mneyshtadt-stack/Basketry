@@ -174,6 +174,12 @@ test('brown sugar Hebrew label maps to English brown sugar', () => {
   assert.equal(groupOf('brown sugar'), 'Pantry');
 });
 
+test('dijon mustard Hebrew label maps to English dijon mustard, both apostrophes', () => {
+  assert.deepEqual(bilingual('חרדל דיז\'ון חלק'), { name: 'dijon mustard', he: 'חרדל דיז\'ון חלק' });
+  assert.equal(bilingual('חרדל דיז׳ון חלק').name, 'dijon mustard');
+  assert.equal(groupOf('dijon mustard'), 'Pantry');
+});
+
 test('panko Hebrew label maps to English panko', () => {
   assert.deepEqual(bilingual('פנקו'), { name: 'panko', he: 'פנקו' });
   assert.equal(groupOf('panko'), 'Pantry');
