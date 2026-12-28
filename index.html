@@ -32,7 +32,7 @@
   input[name="name"] { flex: 1; min-width: 0; }
   input[name="qty"] { width: 64px; }
   input[type="checkbox"] { width: 22px; height: 22px; min-height: 0; padding: 0; margin: 0; flex: none; accent-color: var(--accent); }
-  select, #order-search { flex: 1; min-width: 0; }
+  select { flex: 1; min-width: 0; }
   button { cursor: pointer; background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; padding: 0 18px; transition: transform .08s; }
   button:active { transform: scale(.97); }
   button:disabled { opacity: .45; cursor: default; }
@@ -55,7 +55,7 @@
   #join button { flex: 1; }
   .join-title { flex-basis: 100%; margin: 4px 0 0; font-size: 1.3rem; font-weight: 700; }
   .join-hint { flex-basis: 100%; margin: 0 0 4px; color: var(--muted); }
-  .joining .seg, .joining .bar, .joining #orders-bar, .joining .add-wrap, .joining #list, .joining footer, .joining aside.side { display: none; }
+  .joining .seg, .joining .bar, .joining .orders-bar, .joining .add-wrap, .joining #list, .joining footer, .joining aside.side { display: none; }
   .seg { display: flex; gap: 4px; padding: 4px; margin-bottom: 10px; background: var(--line); border-radius: 12px; }
   .seg button { flex: 1; min-height: 44px; background: transparent; color: var(--fg); border-color: transparent; font-weight: 500; padding: 0 12px; }
   .seg button[aria-selected="true"] { background: var(--card); color: var(--fg); font-weight: 600; box-shadow: var(--shadow); }
@@ -67,7 +67,7 @@
   .order-actions button.ghost { flex: none; color: var(--danger); }
   aside.side { display: none; }
   @media (min-width: 900px) {
-    body:not(.joining) main { max-width: 1100px; display: grid; grid-template-columns: 260px minmax(0, 1fr); column-gap: 32px; align-items: start; }
+    body:not(.joining) main { max-width: 1100px; display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: 32px; align-items: start; }
     main > aside.side { display: flex; flex-direction: column; gap: 20px; grid-row: 1 / span 30; position: sticky; top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 16px; box-shadow: var(--shadow); }
     main > :not(aside.side) { grid-column: 2; min-width: 0; }
     body:not(.joining) main > h1, main > #family-open { display: none; }
@@ -79,11 +79,36 @@
   .side-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
   .side-sub { font-size: 13px; color: var(--muted); margin-top: -12px; }
   .side-foot { margin-top: auto; font-size: 13px; color: var(--muted); }
-  .side-item small { display: block; font-size: .8rem; font-weight: 400; color: var(--muted); margin-top: 2px; }
-  .side-year { display: flex; justify-content: space-between; align-items: center; width: 100%; background: transparent; color: var(--muted); border: 0; border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 700; text-align: left; }
-  .side-year:hover { background: var(--bg); }
-  .side-year:disabled { opacity: 1; }
-  .side-search { width: 100%; margin-bottom: 8px; }
+  /* Saved orders: year > month > order, each a fold (the arrow is drawn in CSS and turns when open). */
+  .order-search { width: 100%; }
+  .orders-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; padding-left: 12px; }
+  .orders-bar button.ghost { flex: none; color: var(--accent); font-size: .9rem; font-weight: 600; }
+  .fold { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 14px 8px 12px; background: transparent; color: var(--fg); border: 0; border-radius: 10px; font-size: 15px; text-align: left; }
+  .fold:hover { background: var(--bg); }
+  .fold > span { flex: 1; min-width: 0; display: flex; justify-content: space-between; align-items: baseline; }
+  .fold small { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .fold::after { content: ""; flex: none; width: 8px; height: 8px; margin-top: -4px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .fold[aria-expanded="true"]::after { margin-top: 4px; transform: rotate(-135deg); }
+  .fold.year { font-size: 1rem; font-weight: 700; }
+  .fold.order > span { flex-direction: column; align-items: flex-start; }
+  .order-fold { border-radius: 12px; }
+  .order-fold.open, .order-fold.active { background: var(--accent-soft); }
+  .order-fold .fold:hover { background: transparent; }
+  .order-fold:hover:not(.open, .active) { background: var(--bg); }
+  .order-body { padding: 0 12px 12px; font-size: .9rem; }
+  .order-body strong { display: block; margin: 8px 0 4px; font-size: 13px; color: var(--accent); }
+  .order-body strong.nb { color: var(--danger); }
+  .order-line { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+  .order-line > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+  .order-line > span:last-child { flex: none; font-weight: 600; color: var(--muted); }
+  .order-body button.more { background: transparent; color: var(--accent); border: 0; padding: 0; }
+  .side .order-actions button { padding: 0 10px; font-size: 14px; }
+  .side .order-actions button.open-order { flex: none; background: transparent; color: var(--accent); }
+  .tree-label { margin: 0 12px 6px; }
+  #list .fold, #list .order-body { font-size: 1rem; }
+  #list .fold.year { font-size: 1.15rem; }
+  #list .order-fold { margin-bottom: 8px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+  #list .order-fold .fold { min-height: 60px; }
   .add-wrap form { margin-bottom: 0; }
   .suggest { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 10; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 12px 32px rgba(0, 0, 0, .16); padding: 14px; max-height: 60vh; overflow-y: auto; }
   .suggest h3 { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 10px; }
@@ -137,7 +162,6 @@
   #count { color: var(--muted); background: none; padding: 0; font-size: .9rem; font-variant-numeric: tabular-nums; }
   @media (max-width: 480px) {
     .bar { flex-wrap: wrap; }
-    .bar #view { flex: 1 1 100%; }
     li { flex-wrap: wrap; gap: 8px; padding: 8px 2px 8px 10px; }
     .list-pic { width: 44px; height: 44px; }
     .qty { padding: 0 2px 0 8px; }
@@ -171,7 +195,8 @@
     </div>
     <div>
       <div class="side-label">SAVED ORDERS</div>
-      <input type="search" id="side-search" class="side-search" placeholder="Search by item" aria-label="Search saved orders by item">
+      <input type="search" class="order-search" placeholder="Search by item" aria-label="Search saved orders by item (English or Hebrew)" dir="auto">
+      <div class="orders-bar"><span class="order-meta" role="status"></span><button class="ghost" type="button">Close all</button></div>
       <div id="side-orders"></div>
     </div>
     <button class="ghost side-foot" id="side-family" type="button">Family code</button>
@@ -182,14 +207,10 @@
     <button type="button" id="tab-orders" role="tab" aria-controls="list">Saved orders</button>
   </div>
   <div class="bar">
-    <select id="view" aria-label="Show list or order"></select>
-    <input type="search" id="order-search" placeholder="Search orders by item" aria-label="Search orders by item (English or Hebrew)" dir="auto">
+    <input type="search" class="order-search" id="order-search" placeholder="Search orders by item" aria-label="Search saved orders by item (English or Hebrew)" dir="auto">
     <button class="ghost" id="save-order" type="button">Save as order</button>
   </div>
-  <div class="bar" id="orders-bar" hidden>
-    <button class="ghost" id="more-orders" type="button"></button>
-    <span class="order-meta" id="search-result" role="status"></span>
-  </div>
+  <div class="orders-bar" id="orders-bar" hidden><span class="order-meta" role="status"></span><button class="ghost" type="button">Close all</button></div>
   <form id="join" hidden>
     <p class="join-title">Join your family list</p>
     <p class="join-hint">Everyone who types the same family code shares one list. You only do this once on each phone.</p>
@@ -230,7 +251,7 @@
   import { addItem, toggleItem, removeItem, setQty, clearDone, groupByCategory, suggestNames, suggestMatches, cleanCode, codeStep, CATEGORIES } from './list.js';
   import { bilingual, HE_TO_EN, groupOf, GROUP_FOR, hebrewOf, uniqueByName } from './translate.js';
   import { ICON_FOR } from './icons.js';
-  import { saveOrder, findOrder, copyOrderToList, deleteOrder, searchOrders, recentOrders, ordersByMonth, notBoughtCount, splitRecent, ordersByYear } from './orders.js';
+  import { saveOrder, findOrder, copyOrderToList, deleteOrder, searchOrders, ordersByMonth, notBoughtCount, splitRecent, ordersByYear } from './orders.js';
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js';
   import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js';
   import { initializeFirestore, persistentLocalCache, doc, onSnapshot, setDoc, getDocFromServer, runTransaction, waitForPendingWrites } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js';
@@ -275,7 +296,6 @@
 
   const listEl = document.getElementById('list');
   const countEl = document.getElementById('count');
-  const viewEl = document.getElementById('view');
   const tabCurrent = document.getElementById('tab-current');
   const tabOrders = document.getElementById('tab-orders');
   const saveBtn = document.getElementById('save-order');
@@ -295,15 +315,15 @@
   let loaded = false; // true once the family document has arrived from Firestore
   let status = 'Loading the family list… The first time on a phone this needs a connection.'; // shown until loaded
   let lastSnapshot = ''; // skips redraws when only the sync state changed
-  let view = ''; // '' = current list, otherwise an order id
+  const ALL_ORDERS = 'orders'; // the list of saved orders, shown in the page on screens without the sidebar
+  let view = ''; // '' = current list, ALL_ORDERS, or the id of one order shown in full
   let pendingDelete = ''; // order id waiting for a second tap to delete
-  let sideQuery = ''; // item name typed in the sidebar search (all orders, not limited to the newest 12)
-  let orderQuery = ''; // item name typed in the order search
-  let showAllOrders = false; // false = newest 12 orders only
+  let orderQuery = ''; // item name typed in either order search
+  let openOrder = ''; // the order unfolded in the list of orders
+  let wholeOrder = ''; // the order whose bought items are all shown, not just the first few
   const ordersBar = document.getElementById('orders-bar');
   const orderSearch = document.getElementById('order-search');
-  const moreBtn = document.getElementById('more-orders');
-  const searchResult = document.getElementById('search-result');
+  const wide = matchMedia('(min-width: 900px)'); // same width as the sidebar in the styles
   let group = ''; // '' = all groups, otherwise a group name
   const groupEl = document.getElementById('group');
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
@@ -458,37 +478,28 @@
     return name.charAt(0).toUpperCase() + name.slice(1);
   }
 
-  // Orders to list: the search results, or the newest 12 unless "show all" is on.
-  function visibleOrders() {
-    if (orderQuery) return searchOrders(orders, orderQuery);
-    return showAllOrders ? orders : recentOrders(orders).recent;
+  // English name with the Hebrew after it; the Hebrew sits in its own right-to-left run and never splits across lines, so "[תפוח אדמה]" stays whole.
+  function nameSpan(item) {
+    const span = document.createElement('span');
+    const en = englishName(item);
+    const he = hebrewOf(en) || item.he;
+    span.textContent = en;
+    if (he) span.append(' ', Object.assign(document.createElement('bdi'), { className: 'he', textContent: `[${he}]` }));
+    return span;
   }
 
-  // Year folds in the sidebar: the current year opens by default, your choice is remembered; a search opens every year.
+  // Year ("2026") and month ("2026-12") folds: the newest ones open by default and your choice is remembered; folds changed during a search are not.
   let yearState = {};
+  let searchFolds = {};
   try { yearState = JSON.parse(localStorage.getItem('basketry.yearState')) || {}; } catch { yearState = {}; }
-  function yearOpen(year) {
-    if (sideQuery) return true;
-    return yearState[year] ?? year === String(new Date().getFullYear());
-  }
-  function setYearOpen(year, open) {
-    yearState[year] = open;
+  function setFolds(changes) {
+    if (orderQuery) { Object.assign(searchFolds, changes); return; }
+    Object.assign(yearState, changes);
     try { localStorage.setItem('basketry.yearState', JSON.stringify(yearState)); } catch { /* private window: the choice lasts this visit only */ }
   }
 
-  // Every saved order matching the sidebar search, plus the open one.
-  function sidebarOrders() {
-    const shown = new Set(searchOrders(orders, sideQuery));
-    return orders.filter(o => shown.has(o) || o.id === view);
-  }
-
-  // Newest first; an open order stays listed even when a search hides it.
-  function listedOrders() {
-    const shown = new Set(visibleOrders());
-    return orders.filter(o => shown.has(o) || o.id === view);
-  }
-
   const itemCount = n => `${n} ${n === 1 ? 'item' : 'items'}`;
+  const orderCount = n => `${n} ${n === 1 ? 'order' : 'orders'}`;
   // "12 items · 5 not bought"
   function orderCounts(o) {
     return `${itemCount(o.items.length)}${notBoughtCount(o) ? ` · ${notBoughtCount(o)} not bought` : ''}`;
@@ -505,10 +516,10 @@
     return `${d}/${m}/${y}`;
   }
   function monthLabel(month) {
-    return `${month.slice(5)}/${month.slice(0, 4)}`;
+    return new Date(`${month}-01T12:00`).toLocaleString('en-GB', { month: 'long' });
   }
 
-  // The tabs pick between the current list and saved orders; the order picker and search only show for orders.
+  // The tabs pick between the current list and saved orders; the search above the list only shows with the list of orders.
   function renderTabs() {
     const onOrders = view !== '';
     tabCurrent.textContent = `Current list (${items.length})`;
@@ -516,82 +527,178 @@
     tabOrders.disabled = orders.length === 0; // nothing to open yet
     tabCurrent.setAttribute('aria-selected', String(!onOrders));
     tabOrders.setAttribute('aria-selected', String(onOrders));
-    viewEl.hidden = !onOrders;
-    orderSearch.hidden = !onOrders;
-  }
-
-  function renderViewOptions() {
-    viewEl.replaceChildren(new Option(`Current list (${items.length})`, ''));
-    for (const { month, orders: list } of ordersByMonth(listedOrders())) {
-      const optgroup = document.createElement('optgroup');
-      optgroup.label = monthLabel(month);
-      for (const o of list) optgroup.append(new Option(orderLabel(o), o.id));
-      viewEl.append(optgroup);
-    }
-    viewEl.value = findOrder(orders, view) ? view : '';
-    view = viewEl.value;
-    moreBtn.hidden = orderQuery !== '' || orders.length <= 12;
-    moreBtn.textContent = showAllOrders ? 'Show fewer orders' : `Show ${recentOrders(orders).older.length} older orders`;
+    ordersBar.hidden = orderSearch.hidden = view !== ALL_ORDERS;
     const found = searchOrders(orders, orderQuery).length;
-    searchResult.textContent = !orderQuery ? '' : found ? `${found} ${found === 1 ? 'order matches' : 'orders match'}. Pick one in the menu above.` : `No saved order contains "${orderQuery}".`;
-    ordersBar.hidden = view === '' || (moreBtn.hidden && !orderQuery);
+    for (const bar of document.querySelectorAll('.orders-bar')) {
+      bar.firstElementChild.textContent = orderQuery && !found ? `No saved order contains "${orderQuery}".`
+        : `${orderCount(found)}${orderQuery ? ' with this item' : ''}`;
+      bar.lastElementChild.hidden = found === 0;
+    }
   }
 
-  // Desktop sidebar: the current list, the saved orders by month (click to open one), and the family code.
+  // The saved orders as folds: the last 7 days first, then year > month > order. Fills the sidebar, and the page on narrower screens.
+  function renderOrders(box, inSide) {
+    const heldKey = box.contains(document.activeElement) ? document.activeElement.dataset.key : '';
+    const foldButton = (kind, key, label, note, open, toggle) => {
+      const b = Object.assign(document.createElement('button'), { type: 'button', className: `fold ${kind}` });
+      b.dataset.key = key;
+      b.setAttribute('aria-expanded', String(open));
+      const text = document.createElement('span');
+      text.append(label, Object.assign(document.createElement('small'), { textContent: note }));
+      b.append(text);
+      b.addEventListener('click', () => { toggle(); render(); });
+      return b;
+    };
+    const orderFold = o => {
+      const open = openOrder === o.id;
+      const div = document.createElement('div');
+      div.className = `order-fold${open ? ' open' : ''}${view === o.id ? ' active' : ''}`;
+      div.append(foldButton('order', o.id, dmy(o.date), orderCounts(o), open, () => { openOrder = open ? '' : o.id; wholeOrder = pendingDelete = ''; }));
+      if (open) div.append(orderBody(o, inSide));
+      return div;
+    };
+    const found = searchOrders(orders, orderQuery);
+    const { recent, earlier } = splitRecent(found);
+    const few = orderQuery !== '' && earlier.length <= 12; // a short search result is shown unfolded
+    const isOpen = (key, newest) => (orderQuery ? searchFolds : yearState)[key] ?? (few || newest);
+    const parts = recent.length ? [Object.assign(document.createElement('div'), { className: 'side-label tree-label', textContent: 'Last 7 days' }), ...recent.map(orderFold)] : [];
+    ordersByYear(earlier).forEach(({ year, orders: inYear }, y) => {
+      const open = isOpen(year, y === 0);
+      parts.push(foldButton('year', year, year, orderCount(inYear.length), open, () => setFolds({ [year]: !open })));
+      if (!open) return;
+      ordersByMonth(inYear).forEach(({ month, orders: inMonth }, m) => {
+        const open = isOpen(month, y === 0 && m === 0);
+        parts.push(foldButton('month', month, monthLabel(month), orderCount(inMonth.length), open, () => setFolds({ [month]: !open })));
+        if (open) parts.push(...inMonth.map(orderFold));
+      });
+    });
+    box.replaceChildren(...parts);
+    // Everything was rebuilt: give the focus back to the same button, or to its order when that button is gone.
+    if (heldKey) [heldKey, openOrder].map(key => key && box.querySelector(`[data-key="${CSS.escape(key)}"]`)).find(Boolean)?.focus({ preventScroll: true });
+  }
+
+  // An unfolded order: what was not bought first, then what was, then its buttons.
+  function orderBody(order, inSide) {
+    const body = Object.assign(document.createElement('div'), { className: 'order-body' });
+    const lines = list => list.map(item => {
+      const line = Object.assign(document.createElement('div'), { className: 'order-line' });
+      line.append(nameSpan(item), Object.assign(document.createElement('span'), { textContent: `× ${item.qty}` }));
+      return line;
+    });
+    const title = (textContent, className = '') => Object.assign(document.createElement('strong'), { textContent, className });
+    const missing = order.items.filter(i => !i.done);
+    const bought = order.items.filter(i => i.done);
+    if (missing.length) body.append(title('Not bought', 'nb'), ...lines(missing));
+    if (bought.length) {
+      const shown = wholeOrder === order.id || bought.length <= 6 ? bought : bought.slice(0, 5);
+      body.append(title('Bought'), ...lines(shown));
+      if (shown.length < bought.length) {
+        const more = Object.assign(document.createElement('button'), { type: 'button', className: 'more', textContent: `Show ${bought.length - shown.length} more` });
+        more.dataset.key = 'more';
+        more.addEventListener('click', () => { wholeOrder = order.id; render(); });
+        body.append(more);
+      }
+    }
+    const { copy, priceBtn, del } = orderButtons(order);
+    const actions = Object.assign(document.createElement('div'), { className: 'order-actions' });
+    if (inSide) {
+      const show = Object.assign(document.createElement('button'), { type: 'button', className: 'open-order', textContent: 'Open' });
+      show.dataset.key = 'open';
+      show.addEventListener('click', () => { view = order.id; pendingDelete = ''; render(); });
+      copy.textContent = 'Copy to my list';
+      actions.append(copy, show);
+      body.append(actions);
+    } else {
+      actions.append(copy, priceBtn, del);
+      body.append(pricesLine(order), actions);
+    }
+    return body;
+  }
+
+  // The buttons of a saved order, used by its fold and by the full order.
+  function orderButtons(order) {
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.textContent = 'Copy this order to my list';
+    copy.addEventListener('click', () => {
+      items = copyOrderToList(items, order);
+      persist();
+      view = '';
+      render();
+    });
+    const priceBtn = document.createElement('button');
+    priceBtn.type = 'button';
+    priceBtn.textContent = order.shufersal ? 'Refresh Shufersal prices' : 'Get Shufersal prices';
+    priceBtn.addEventListener('click', async () => {
+      priceBtn.disabled = true;
+      priceBtn.textContent = 'Getting prices…';
+      try {
+        const res = await fetchPrices({ names: order.items.filter(i => i.done).map(englishName) });
+        // Look the order up again: a sync during the lookup replaces the order objects.
+        orders = orders.map(o => (o.id === order.id ? { ...o, shufersal: res.data.prices } : o));
+        persist();
+        render();
+      } catch (err) {
+        console.error('Price lookup failed', err);
+        priceBtn.disabled = false;
+        priceBtn.textContent = 'Price lookup failed, tap to retry';
+      }
+    });
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'ghost';
+    del.textContent = pendingDelete === order.id ? 'Tap again to delete this order' : 'Delete this order';
+    del.addEventListener('click', () => {
+      if (pendingDelete !== order.id) { pendingDelete = order.id; render(); return; }
+      orders = deleteOrder(orders, order.id);
+      persist();
+      pendingDelete = '';
+      if (view === order.id) view = '';
+      render();
+    });
+    copy.dataset.key = 'copy';
+    priceBtn.dataset.key = 'price';
+    del.dataset.key = 'delete';
+    return { copy, priceBtn, del };
+  }
+
+  function pricesLine(order) {
+    const line = document.createElement('div');
+    line.className = 'order-meta';
+    if (order.shufersal) {
+      const priced = order.items.filter(i => order.shufersal[englishName(i).toLowerCase()]?.found);
+      const total = priced.reduce((sum, i) => sum + order.shufersal[englishName(i).toLowerCase()].avg * i.qty, 0);
+      line.textContent = priced.length ? `Shufersal: ₪${total.toFixed(2)} for ${priced.length} of ${itemCount(order.items.length)}` : 'Shufersal: no prices found for these items';
+    }
+    return line;
+  }
+
+  // Desktop sidebar: the current list, the saved orders, and the family code.
   function renderSidebar() {
     const current = document.getElementById('side-current');
     current.classList.toggle('active', view === '');
     current.textContent = `Current list (${items.length})`;
     current.onclick = () => { view = ''; render(); };
-    const sideLabel = text => Object.assign(document.createElement('div'), { className: 'side-label', textContent: text });
-    const orderButton = o => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'side-item' + (view === o.id ? ' active' : '');
-      const date = document.createElement('span');
-      date.textContent = dmy(o.date);
-      const count = document.createElement('small');
-      count.textContent = orderCounts(o);
-      b.replaceChildren(date, count);
-      b.addEventListener('click', () => { view = o.id; render(); });
-      return b;
-    };
-    // Orders from the last 7 days come first; older ones are grouped by year, each year a fold.
-    const { recent, earlier } = splitRecent(sidebarOrders());
-    const none = sideQuery && searchOrders(orders, sideQuery).length === 0 ? [sideLabel('No matching orders')] : [];
-    const parts = recent.length ? [sideLabel('Last 7 days'), ...recent.map(orderButton)] : [];
-    for (const { year, orders: list } of ordersByYear(earlier)) {
-      const open = yearOpen(year);
-      const head = document.createElement('button');
-      head.type = 'button';
-      head.className = 'side-year';
-      head.setAttribute('aria-expanded', String(open));
-      head.disabled = Boolean(sideQuery); // a search shows every year, so there is nothing to fold
-      head.textContent = `${year} · ${list.length} ${list.length === 1 ? 'order' : 'orders'}`;
-      const arrow = document.createElement('span');
-      arrow.setAttribute('aria-hidden', 'true');
-      arrow.textContent = open ? '▾' : '▸';
-      head.append(arrow);
-      head.addEventListener('click', () => { setYearOpen(year, !open); renderSidebar(); });
-      parts.push(head, ...(open ? list.map(orderButton) : []));
-    }
-    document.getElementById('side-orders').replaceChildren(...none, ...parts);
+    renderOrders(document.getElementById('side-orders'), true);
   }
 
   function render() {
+    // The order shown may be gone: deleted here or on another phone.
+    if (view === ALL_ORDERS ? orders.length === 0 : !findOrder(orders, view)) view = '';
     renderSidebar();
-    renderViewOptions();
     renderTabs();
     renderSuggestions();
     const order = findOrder(orders, view);
     const readOnly = Boolean(order);
     const shown = order ? order.items : items;
 
-    addForm.hidden = readOnly;
+    addForm.hidden = view !== '';
     clearBtn.hidden = readOnly || items.length === 0;
-    footerEl.hidden = !readOnly && items.length === 0;
+    footerEl.hidden = view === ALL_ORDERS || (!readOnly && items.length === 0);
     saveBtn.disabled = items.length === 0;
     saveBtn.hidden = view !== '' || items.length === 0;
+
+    if (view === ALL_ORDERS) { renderOrders(listEl, false); return; }
 
     // The rows are rebuilt below; remember which control had the focus so it can be given back.
     const heldRow = listEl.contains(document.activeElement) ? document.activeElement.closest('li[data-id]') : null;
@@ -615,15 +722,9 @@
         li.className = item.done && !readOnly ? 'done' : '';  // saved orders show the checkbox only, no strike-through
 
         const label = document.createElement('label');
-        const span = document.createElement('span');
-        const en = englishName(item);
-        const he = hebrewOf(en) || item.he;
-        span.textContent = en;
-        // The Hebrew sits in its own right-to-left run and never splits across lines, so "[תפוח אדמה]" stays whole.
-        if (he) span.append(' ', Object.assign(document.createElement('bdi'), { className: 'he', textContent: `[${he}]` }));
         const txt = document.createElement('div');
         txt.className = 'txt';
-        txt.append(span);
+        txt.append(nameSpan(item));
         if (item.by) {
           const by = document.createElement('span');
           by.className = 'by';
@@ -688,45 +789,7 @@
     }
 
     if (readOnly) {
-      const copy = document.createElement('button');
-      copy.type = 'button';
-      copy.textContent = 'Copy this order to my list';
-      copy.addEventListener('click', () => {
-        items = copyOrderToList(items, order);
-        persist();
-        view = '';
-        render();
-      });
-      const priceBtn = document.createElement('button');
-      priceBtn.type = 'button';
-      priceBtn.textContent = order.shufersal ? 'Refresh Shufersal prices' : 'Get Shufersal prices';
-      priceBtn.addEventListener('click', async () => {
-        priceBtn.disabled = true;
-        priceBtn.textContent = 'Getting prices…';
-        try {
-          const res = await fetchPrices({ names: order.items.filter(i => i.done).map(englishName) });
-          // Look the order up again: a sync during the lookup replaces the order objects.
-          orders = orders.map(o => (o.id === order.id ? { ...o, shufersal: res.data.prices } : o));
-          persist();
-          render();
-        } catch (err) {
-          console.error('Price lookup failed', err);
-          priceBtn.disabled = false;
-          priceBtn.textContent = 'Price lookup failed, tap to retry';
-        }
-      });
-      const del = document.createElement('button');
-      del.type = 'button';
-      del.className = 'ghost';
-      del.textContent = pendingDelete === order.id ? 'Tap again to delete this order' : 'Delete this order';
-      del.addEventListener('click', () => {
-        if (pendingDelete !== order.id) { pendingDelete = order.id; render(); return; }
-        orders = deleteOrder(orders, order.id);
-        persist();
-        pendingDelete = '';
-        view = '';
-        render();
-      });
+      const { copy, priceBtn, del } = orderButtons(order);
       // Summary card at the top of the order: date, counts, and its two actions.
       const card = document.createElement('div');
       card.className = 'order-card';
@@ -739,14 +802,7 @@
       const actions = document.createElement('div');
       actions.className = 'order-actions';
       actions.append(copy, priceBtn, del);
-      const pricesLine = document.createElement('div');
-      pricesLine.className = 'order-meta';
-      if (order.shufersal) {
-        const priced = order.items.filter(i => order.shufersal[englishName(i).toLowerCase()]?.found);
-        const total = priced.reduce((sum, i) => sum + order.shufersal[englishName(i).toLowerCase()].avg * i.qty, 0);
-        pricesLine.textContent = priced.length ? `Shufersal: ₪${total.toFixed(2)} for ${priced.length} of ${itemCount(order.items.length)}` : 'Shufersal: no prices found for these items';
-      }
-      card.append(date, meta, pricesLine, actions);
+      card.append(date, meta, pricesLine(order), actions);
       listEl.prepend(card);
       countEl.textContent = orderLabel(order);
     } else {
@@ -768,30 +824,30 @@
   });
 
   tabOrders.addEventListener('click', () => {
-    if (view === '' && listedOrders().length > 0) view = listedOrders()[0].id;
+    // Beside the sidebar the page shows one order in full; without it, the list of orders.
+    if (!wide.matches) view = ALL_ORDERS;
+    else if (!findOrder(orders, view)) view = orders[0].id;
     render();
   });
 
-  viewEl.addEventListener('change', () => {
-    view = viewEl.value;
-    pendingDelete = '';
-    render();
-  });
+  // The two order searches (sidebar and page) are one search.
+  const searchBoxes = document.querySelectorAll('.order-search');
+  for (const box of searchBoxes) {
+    box.addEventListener('input', () => {
+      for (const other of searchBoxes) if (other !== box) other.value = box.value;
+      orderQuery = box.value.trim();
+      searchFolds = {};
+      render();
+    });
+  }
 
-  orderSearch.addEventListener('input', () => {
-    orderQuery = orderSearch.value.trim();
-    render();
-  });
-
-  document.getElementById('side-search').addEventListener('input', e => {
-    sideQuery = e.target.value.trim();
-    renderSidebar();
-  });
-
-  moreBtn.addEventListener('click', () => {
-    showAllOrders = !showAllOrders;
-    render();
-  });
+  for (const bar of document.querySelectorAll('.orders-bar')) {
+    bar.lastElementChild.addEventListener('click', () => {
+      openOrder = '';
+      setFolds(Object.fromEntries(orders.flatMap(o => [o.date.slice(0, 4), o.date.slice(0, 7)]).map(key => [key, false])));
+      render();
+    });
+  }
 
   saveBtn.addEventListener('click', () => {
     orders = saveOrder(orders, items);  // every item is recorded; unbought ones show a "not bought" tag

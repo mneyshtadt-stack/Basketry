@@ -38,11 +38,6 @@ export function notBoughtCount(order) {
   return order.items.filter(i => !i.done).length;
 }
 
-// Splits orders (newest first) into the newest `limit` and the rest.
-export function recentOrders(orders, limit = 12) {
-  return { recent: orders.slice(0, limit), older: orders.slice(limit) };
-}
-
 // Groups orders by month ("2026-10"), keeping their order; orders are newest first, so months are too.
 export function ordersByMonth(orders) {
   const groups = new Map();

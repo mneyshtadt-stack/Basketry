@@ -31,7 +31,7 @@ Basketry is a grocery list the whole family shares. Everyone who joins with the 
 - **Pictures.** 150+ product photos, most of them taken by us, so each item is easy to spot. Tap a picture to see it full size.
 - **Grouped by aisle.** Items file themselves under Fruits, Vegetables, Dairy & Eggs, Meat & Fish, Bakery, Pantry, Frozen, Drinks or Household.
 - **Smart suggestions.** As you type, matching products appear with their picture and Hebrew name. Adding an item that's already on the list adds to its quantity instead of creating a duplicate.
-- **Saved orders.** "Save as order" keeps a record of each shopping trip, including what wasn't bought. Search past orders by item, copy one back into the list, or browse them by date: last 7 days first, older ones by year.
+- **Saved orders.** "Save as order" keeps a record of each shopping trip, including what wasn't bought. Search past orders by item, copy one back into the list, or browse them by date: last 7 days first, older ones folded by year and month. Tap an order to unfold its items.
 - **Store prices.** A saved order can fetch current Shufersal prices for its items and show the total.
 - **Installable and offline.** Add it to your home screen like an app. It keeps working without a connection and syncs when you're back online.
 - **Light and dark mode**, follows your phone's setting.
