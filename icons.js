@@ -70,6 +70,7 @@ export const ICON_FOR = {
   'breadcrumbs': 'photos/breadcrumbs-own.jpg',
   'panko': 'photos/panko-own.jpg',
   'dijon mustard': 'photos/dijon-mustard-own.jpg',
+  'pickled cucumber': 'photos/pickled-cucumber-own.jpg',
   'brown sugar': 'photos/brown-sugar-own.jpg',
   'kiwi': 'photos/kiwi-own.jpg',
   'cheese': 'photos/cheese-own.jpg',

@@ -180,6 +180,11 @@ test('dijon mustard Hebrew label maps to English dijon mustard, both apostrophes
   assert.equal(groupOf('dijon mustard'), 'Pantry');
 });
 
+test('pickled cucumber Hebrew label maps to English pickled cucumber', () => {
+  assert.deepEqual(bilingual('מלפפונים במלח'), { name: 'pickled cucumber', he: 'מלפפונים במלח' });
+  assert.equal(groupOf('pickled cucumber'), 'Pantry');
+});
+
 test('panko Hebrew label maps to English panko', () => {
   assert.deepEqual(bilingual('פנקו'), { name: 'panko', he: 'פנקו' });
   assert.equal(groupOf('panko'), 'Pantry');

@@ -1105,6 +1105,13 @@
     "artist": "project owner",
     "licence": "Owner's own photo"
   },
+  "pickled cucumber": {
+    "file": "pickled-cucumber-own.jpg",
+    "title": "Pickled cucumber (owner's own photo)",
+    "page": "",
+    "artist": "project owner",
+    "licence": "Owner's own photo"
+  },
   "panko": {
     "file": "panko-own.jpg",
     "title": "Panko (owner's own photo)",
