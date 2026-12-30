@@ -358,6 +358,8 @@
     }
     return [...best.values()];
   }
+  // Products removed from the dictionary: old lists and orders keep them, but they are not suggested again.
+  const REMOVED = ['Coffee', 'קפה'];
   function renderSuggestions() {
     knownNames = dropPlurals(suggestNames([
       ...Object.values(HE_TO_EN),
@@ -365,7 +367,7 @@
       ...shortestPerPhoto(),
       ...items.map(englishName),
       ...orders.flatMap(o => o.items.map(englishName)),
-    ]));
+    ])).filter(n => !REMOVED.includes(n));
   }
 
   const nameInput = addForm.elements.name;
