@@ -1112,6 +1112,13 @@
     "artist": "project owner",
     "licence": "Owner's own photo"
   },
+  "turkish coffee": {
+    "file": "turkish-coffee-own.jpg",
+    "title": "Turkish coffee (owner's own photo)",
+    "page": "",
+    "artist": "project owner",
+    "licence": "Owner's own photo"
+  },
   "panko": {
     "file": "panko-own.jpg",
     "title": "Panko (owner's own photo)",

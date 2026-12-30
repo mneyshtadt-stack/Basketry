@@ -28,6 +28,7 @@ Photos from Wikimedia Commons, each used under the licence listed. Images were r
 - **panko** - Panko (owner's own photo), project owner, Owner's own photo
 - **dijon mustard** - Dijon mustard (owner's own photo), project owner, Owner's own photo
 - **pickled cucumber** - Pickled cucumber (owner's own photo), project owner, Owner's own photo
+- **turkish coffee** - Turkish coffee (owner's own photo), project owner, Owner's own photo
 - **brown sugar** - Brown sugar (owner's own photo), project owner, Owner's own photo
 - **kiwi** - Kiwi (owner's own photo), project owner, Owner's own photo
 - **challah bread** - Challah (owner's own photo), project owner, Owner's own photo
