@@ -3,6 +3,7 @@
 ## Location and backup (15 Dec 2026)
 - Lives in `C:\Dev\Basketry` (moved out of OneDrive 15 Dec 2026; the folder was named GroceryApp until it was renamed the same day).
 - Remotes: `origin` = public repo Basketry (unchanged); `private` = https://github.com/mneyshtadt-stack/Basketry-private (all branches, incl. `backup-before-rewrite`, plus branch `private-files` = main + files kept out of the public repo, e.g. the items-with-pictures xlsx). Push `main` to both remotes; `private-files` is a snapshot, rebuild it when untracked files change.
+- History rewritten 2027-01-02 (author identity and trailers only; files, dates and titles unchanged), main and `private-files` force-pushed: old commit ids are no longer valid, and older clones must be cloned again. Backup of the old history: `old-backups/` (git-excluded, never push). Commit as mneyshtadt@gmail.com only.
 
 Brand: **Basketry**. Colours: green `#2e7d32` (accent), off-white `#f6f7f4` (background). Logo: `icon.svg`. Check the name is free before publishing.
 
