@@ -4,15 +4,21 @@ export const CATEGORIES = [
   'Frozen', 'Drinks', 'Household', 'Other',
 ];
 
+// A quantity as stored: decimals are fine (1.5), at most two; anything that is not above zero becomes 1.
+function amountOf(qty) {
+  const n = Math.round(Number(qty) * 100) / 100;
+  return n > 0 ? n : 1;
+}
+
 export function addItem(items, name, category = 'Other', qty = 1, he, by) {
   const trimmed = String(name ?? '').trim();
   if (!trimmed) return items;
   const clean = trimmed[0].toUpperCase() + trimmed.slice(1);
   const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-  const amount = Math.max(1, Number(qty) || 1);
-  // Same product already on the list: one row, quantities add up, and it is due again.
+  const amount = amountOf(qty);
+  // Same product already on the list: one row, quantities add up. When it was already bought, only the new quantity is due.
   const same = items.find(i => i.name.toLowerCase() === clean.toLowerCase());
-  if (same) return items.map(i => (i.id === same.id ? { ...i, qty: i.qty + amount, done: false } : i));
+  if (same) return items.map(i => (i.id === same.id ? { ...i, qty: i.done ? amount : amountOf(i.qty + amount), done: false } : i));
   const cat = CATEGORIES.includes(category) ? category : 'Other';
   const hebrew = he ? { he: String(he).trim() } : {};
   const author = by ? { by: String(by).trim() } : {};
@@ -28,9 +34,9 @@ export function toggleItem(items, id) {
   return items.map(i => (i.id === id ? { ...i, done: !i.done } : i));
 }
 
-// Sets one row's quantity; anything below 1 becomes 1.
+// Sets one row's quantity.
 export function setQty(items, id, qty) {
-  return items.map(i => (i.id === id ? { ...i, qty: Math.max(1, Number(qty) || 1) } : i));
+  return items.map(i => (i.id === id ? { ...i, qty: amountOf(qty) } : i));
 }
 
 export function removeItem(items, id) {

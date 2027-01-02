@@ -50,7 +50,7 @@ Basketry is a grocery list the whole family shares. Everyone who joins with the 
 | --- | --- |
 | App | One page of plain HTML, CSS and JavaScript (ES modules). No framework, no build step. |
 | Hosting | GitHub Pages, served straight from the `main` branch. |
-| Sync | Firebase Firestore: one document per family (`families/<code>`) holding the list and saved orders. Each device signs in anonymously. |
+| Sync | Firebase Firestore: one document per family (`families/<code>`) holding the list and saved orders, each item under its own id. A save sends only what changed, so two phones never overwrite each other, even after being offline. Each device signs in anonymously. |
 | Offline | A network-first service worker caches the app; Firestore keeps offline edits and sends them later. |
 | Prices | A Firebase Cloud Function looks up Shufersal prices; the API token is kept as a server-side secret. |
 
@@ -63,6 +63,7 @@ list.js               List logic: add, merge, tick, quantities, grouping
 translate.js          Hebrew ↔ English dictionary and product groups
 icons.js              Which photo goes with which product
 products.js           The family's own products, added in the app
+sync.js               How the list is stored, and what a save sends
 orders.js             Saved orders: save, search, copy, group by date
 photos/               Product photos, with index.json and CREDITS.md
 sw.js                 Service worker (offline support)

@@ -9,11 +9,11 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-  :root { --bg: #f4f6f1; --fg: #1b1f19; --muted: #5d655a; --card: #fff; --accent: #2e7d32; --accent-ink: #fff; --accent-soft: #e4efe2; --line: #e0e4db; --radius: 14px; --shadow: 0 1px 2px rgba(20, 30, 18, .06), 0 6px 18px rgba(20, 30, 18, .06); }
+  :root { --bg: #f4f6f1; --fg: #1b1f19; --muted: #5d655a; --card: #fff; --accent: #2e7d32; --accent-ink: #fff; --accent-soft: #ecf5ea; --line: #e0e4db; --radius: 14px; --shadow: 0 1px 2px rgba(20, 30, 18, .06), 0 6px 18px rgba(20, 30, 18, .06); }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) { --bg: #0f120d; --fg: #eef2ea; --muted: #a2ab9d; --card: #171c14; --accent: #86d887; --accent-ink: #0f120d; --accent-soft: #223020; --line: #2a3425; --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 20px rgba(0, 0, 0, .35); }
   }
-  :root[data-theme="light"] { --bg: #f4f6f1; --fg: #1b1f19; --muted: #5d655a; --card: #fff; --accent: #2e7d32; --accent-ink: #fff; --accent-soft: #e4efe2; --line: #e0e4db; --shadow: 0 1px 2px rgba(20, 30, 18, .06), 0 6px 18px rgba(20, 30, 18, .06); }
+  :root[data-theme="light"] { --bg: #f4f6f1; --fg: #1b1f19; --muted: #5d655a; --card: #fff; --accent: #2e7d32; --accent-ink: #fff; --accent-soft: #ecf5ea; --line: #e0e4db; --shadow: 0 1px 2px rgba(20, 30, 18, .06), 0 6px 18px rgba(20, 30, 18, .06); }
   :root { --page: linear-gradient(160deg, #dff0e2 0%, #f8f6ec 45%, #fffdf8 100%); --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' fill='none' stroke='%232e7d32' stroke-width='1.5' stroke-opacity='.12'%3E%3Cpath d='M28 50c18-26 46-26 60 0-18 26-46 26-60 0z'/%3E%3Ccircle cx='178' cy='58' r='24'/%3E%3Ccircle cx='178' cy='58' r='16'/%3E%3Cpath d='M30 186l52-30 10 17-52 30z'/%3E%3Cpath d='M120 150c10-12 30-12 40 0s-10 30-20 30-30-18-20-30z'/%3E%3C/svg%3E"); }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) { --page: linear-gradient(160deg, #1a2614 0%, #121709 45%, #0f120d 100%); --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' fill='none' stroke='%2386d887' stroke-width='1.5' stroke-opacity='.10'%3E%3Cpath d='M28 50c18-26 46-26 60 0-18 26-46 26-60 0z'/%3E%3Ccircle cx='178' cy='58' r='24'/%3E%3Ccircle cx='178' cy='58' r='16'/%3E%3Cpath d='M30 186l52-30 10 17-52 30z'/%3E%3Cpath d='M120 150c10-12 30-12 40 0s-10 30-20 30-30-18-20-30z'/%3E%3C/svg%3E"); }
@@ -156,11 +156,13 @@
   .qty { color: var(--accent); background: var(--accent-soft); font-weight: 600; font-size: .85rem; border-radius: 999px; padding: 3px 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .qty input { width: 2.4em; border: 0; background: transparent; color: inherit; font: inherit; text-align: center; padding: 0; }
   .steps { display: none; }
+  li button.ghost { min-width: 44px; }
   @media (hover: none) and (pointer: coarse) {
-    .qty { display: inline-flex; align-items: center; }
+    .qty { display: inline-flex; align-items: center; border-radius: 12px; }
     .qty input { font-size: 16px; width: 2em; }
     .steps { display: inline-flex; flex-direction: column; margin-left: 2px; }
-    .steps button { min-height: 0; height: 28px; width: 36px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--accent); font-size: .7rem; line-height: 1; }
+    li { padding-top: 2px; padding-bottom: 2px; }
+    .steps button { width: 44px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--accent); font-size: .7rem; line-height: 1; }
     .steps button:active { background: var(--card); }
   }
   .txt { display: flex; flex-direction: column; min-width: 0; }
@@ -169,15 +171,18 @@
   .nb { color: var(--danger); font-size: .8rem; font-weight: 600; }
   .empty { color: var(--fg); text-align: center; padding: 44px 16px; line-height: 1.5; }
   .empty small { display: block; margin-top: 6px; font-size: .9rem; color: var(--muted); }
+  .notice { margin: 0 0 10px; padding: 10px 14px; border-radius: 12px; background: var(--accent-soft); font-size: .9rem; }
+  .toast { position: fixed; z-index: 20; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; width: max-content; max-width: calc(100vw - 24px); padding: 6px 8px 6px 16px; min-height: 52px; border-radius: 14px; background: var(--fg); color: var(--bg); box-shadow: var(--shadow); }
+  .toast button { flex: none; background: transparent; color: inherit; border-color: currentColor; }
   footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
-  #count { color: var(--muted); background: none; padding: 0; font-size: .9rem; font-variant-numeric: tabular-nums; }
+  #count { margin-left: auto; align-self: center; font-weight: 600; font-variant-numeric: tabular-nums; }
   @media (max-width: 480px) {
     .bar { flex-wrap: wrap; }
     li { flex-wrap: wrap; gap: 8px; padding: 8px 2px 8px 10px; }
     .list-pic { width: 44px; height: 44px; }
     .qty { padding: 0 2px 0 8px; }
     .qty:last-child { padding-right: 8px; margin-right: 8px; } /* saved orders have no remove button */
-    li button.ghost { padding: 0; width: 36px; }
+    li button.ghost { padding: 0; width: 44px; }
     .seg button { padding: 0 4px; white-space: nowrap; }
     .add-row { grid-template-columns: minmax(0, 1fr) 72px; }
     .add-row select { grid-row: 1; grid-column: 1; max-width: none; width: 100%; min-height: 48px; }
@@ -192,6 +197,7 @@
   @media (max-width: 360px) {
     li { justify-content: flex-end; }
     li label { flex: 1 1 100%; }
+    .steps { flex-direction: row; }
   }
 </style>
 </head>
@@ -214,6 +220,7 @@
     <button class="ghost side-foot" id="side-family" type="button">Family code</button>
   </aside>
   <h1><img src="icon.svg" alt="" width="36" height="36" style="vertical-align: middle; margin-right: 8px;">Basketry <small style="font-weight: normal; color: var(--muted); font-size: .95rem;">Family Groceries · רשימת קניות</small></h1>
+  <p class="notice" id="offline" role="status" hidden></p>
   <div class="seg" role="tablist" aria-label="Current list or saved orders">
     <button type="button" id="tab-current" role="tab" aria-controls="list">Current list</button>
     <button type="button" id="tab-orders" role="tab" aria-controls="list">Saved orders</button>
@@ -221,14 +228,16 @@
   <div class="bar">
     <input type="search" class="order-search" id="order-search" placeholder="Search orders by item" aria-label="Search saved orders by item (English or Hebrew)" dir="auto">
     <button class="ghost" id="save-order" type="button">Save as order</button>
+    <span id="count"></span>
   </div>
   <div class="orders-bar" id="orders-bar" hidden><span class="order-meta" role="status"></span><button class="ghost" type="button">Close all</button></div>
   <form id="join" hidden>
     <p class="join-title">Join your family list</p>
     <p class="join-hint">Everyone who types the same family code shares one list. You only do this once on each phone.</p>
-    <input name="code" placeholder="Family code, e.g. green-lemon-42" autocomplete="off" required>
-    <input name="who" placeholder="Your name (shown on items you add)" autocomplete="name" required>
-    <button type="submit">Join list</button>
+    <input name="code" placeholder="Family code, e.g. green-lemon-42" aria-label="Family code" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+    <input name="who" placeholder="Your name (shown on items you add)" aria-label="Your name" autocomplete="name" required>
+    <p class="join-hint" id="join-msg" role="status"></p>
+    <button type="submit" id="join-go">Join list</button>
   </form>
   <div class="add-wrap">
   <form id="add" class="add-row" hidden>
@@ -237,20 +246,20 @@
       <input name="name" dir="auto" placeholder="Search or add an item" aria-label="Search or add an item (Hebrew or English)" autocomplete="off" required>
       <button type="submit" aria-label="Add item">+</button>
     </div>
-    <input name="qty" type="number" min="1" value="1" aria-label="Quantity">
+    <input name="qty" type="number" step="any" inputmode="decimal" value="1" aria-label="Quantity">
   </form>
     <div id="suggest" class="suggest" hidden></div>
   </div>
   <div id="list"></div>
   <footer id="foot">
     <button class="ghost" id="clear" type="button">Clear checked</button>
-    <span class="qty" id="count"></span>
   </footer>
   <div class="phone-foot">
     <button class="ghost" id="product-open" type="button">Add or delete products</button>
     <button class="ghost" id="family-open" type="button">Family code</button>
   </div>
 </main>
+<div class="toast" id="toast" hidden><span role="status"></span><button type="button">Undo</button></div>
 <dialog class="family" id="product" aria-labelledby="product-title">
   <div class="dialog-head"><h2 id="product-title">Products</h2><button class="ghost" type="button" id="product-close">Close</button></div>
   <div class="seg" role="tablist" aria-label="What to do">
@@ -291,9 +300,10 @@
   import { ICON_FOR } from './icons.js';
   import { applyProducts, findProduct, productKey, productProblem } from './products.js';
   import { saveOrder, findOrder, copyOrderToList, deleteOrder, searchOrders, ordersByMonth, notBoughtCount, splitRecent, ordersByYear } from './orders.js';
+  import { isOldFormat, itemList, orderList, toMap, changes } from './sync.js';
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js';
   import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js';
-  import { initializeFirestore, persistentLocalCache, collection, doc, onSnapshot, writeBatch, setDoc, getDocFromServer, runTransaction, waitForPendingWrites } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js';
+  import { initializeFirestore, persistentLocalCache, collection, doc, onSnapshot, writeBatch, setDoc, deleteField, getDocFromServer, runTransaction, waitForPendingWrites } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js';
   import { getFunctions, httpsCallable } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-functions.js';
 
   // Public project identifiers, not secrets. Access is controlled by the Firestore security rules.
@@ -312,6 +322,9 @@
   // Offline edits are kept on the phone and sent when the connection returns.
   const db = initializeFirestore(app, { localCache: persistentLocalCache() });
 
+  // Firestore waits for a connection without end; give up after 10 seconds.
+  const inTime = promise => Promise.race([promise, new Promise((_, fail) => setTimeout(() => fail(new Error('No connection')), 10000))]);
+
   // Everyone who types the same family code shares one list. The code is remembered per device.
   const joinForm = document.getElementById('join');
   let family = '';
@@ -320,12 +333,44 @@
   if (!family || !me) {
     joinForm.hidden = false;
     joinForm.elements.code.value = family;
-    const got = await new Promise(resolve => joinForm.addEventListener('submit', e => {
+    const joinMsg = document.getElementById('join-msg');
+    const joinGo = document.getElementById('join-go');
+    let newCode = ''; // a code no list uses yet; a second tap starts a new list with it
+    joinForm.elements.code.addEventListener('input', () => { newCode = joinMsg.textContent = ''; joinGo.textContent = 'Join list'; });
+    await new Promise(resolve => joinForm.addEventListener('submit', async e => {
       e.preventDefault();
-      resolve({ code: cleanCode(e.currentTarget.elements.code.value), who: e.currentTarget.elements.who.value.trim() });
-    }, { once: true }));
-    family = got.code;
-    me = got.who;
+      const code = cleanCode(joinForm.elements.code.value);
+      const name = joinForm.elements.who.value.trim();
+      if (joinGo.disabled || !code || !name) return;
+      joinGo.disabled = true;
+      joinMsg.textContent = 'Looking for the list…';
+      try {
+        await inTime(signInAnonymously(auth));
+        const target = doc(db, 'families', code);
+        if (code === newCode) {
+          await inTime(runTransaction(db, async tx => {
+            if (!(await tx.get(target)).exists()) tx.set(target, { items: {}, orders: {} });
+          }));
+        } else {
+          const data = (await inTime(getDocFromServer(target))).data();
+          if (data?.moved) { joinMsg.textContent = 'That code is no longer used. Ask your family for the new one.'; return; }
+          if (!data) {
+            newCode = code;
+            joinMsg.textContent = `No list uses "${code}". Check the spelling, or start a new, empty list with this code.`;
+            joinGo.textContent = 'Start a new list';
+            return;
+          }
+        }
+        family = code;
+        me = name;
+        resolve();
+      } catch (err) {
+        console.error('Join failed', err);
+        joinMsg.textContent = 'Could not check the code. Check the connection and the code, and try again.';
+      } finally {
+        joinGo.disabled = false;
+      }
+    }));
     joinForm.hidden = true;
     try { localStorage.setItem('basketry.family', family); localStorage.setItem('basketry.name', me); } catch { /* asked again next visit */ }
   }
@@ -342,15 +387,69 @@
   const clearBtn = document.getElementById('clear');
   const footerEl = document.getElementById('foot');
 
-  // The whole family state (list and orders) lives in one Firestore document.
-  function persist() {
-    // Never write before the family list has loaded, or an empty local copy would overwrite the saved orders.
-    if (!loaded) return;
-    setDoc(ref, { items, orders }).catch(err => console.error('Save failed', err));
+  // Saves the next state of the list and orders. Only what changed is sent, so a change from another phone is never overwritten.
+  function save(nextItems, nextOrders = orders) {
+    // Never write before the family list has loaded, or while it is still stored the old way.
+    if (!loaded) return false;
+    if (oldFormat) { toast('The list is being updated for this version. Connect to the internet and try again.'); render(); return false; }
+    const gone = deleteField();
+    const patch = Object.fromEntries([['items', changes(items, nextItems, gone)], ['orders', changes(orders, nextOrders, gone)]].filter(([, c]) => c));
+    items = nextItems;
+    orders = nextOrders;
+    if (Object.keys(patch).length) {
+      setDoc(ref, patch, { merge: true }).catch(err => {
+        console.error('Save failed', err);
+        toast('Your last change was not saved. Try again.');
+      });
+    }
+    render();
+    return true;
   }
+
+  // Documents from before January 2027 hold arrays: converted once, all or nothing, on the server's latest copy.
+  let upgrading = false;
+  async function upgrade() {
+    if (upgrading) return;
+    upgrading = true;
+    try {
+      await runTransaction(db, async tx => {
+        const data = (await tx.get(ref)).data();
+        if (data && !data.moved && isOldFormat(data)) tx.set(ref, { ...data, items: toMap(data.items), orders: toMap(data.orders) });
+      });
+    } catch (err) {
+      console.error('Update of the stored list failed', err);
+      setTimeout(() => { if (oldFormat) upgrade(); }, 5000);
+    }
+    upgrading = false;
+  }
+
+  // A short message at the bottom, with Undo when there is something to take back.
+  const toastEl = document.getElementById('toast');
+  let toastTimer = 0;
+  function toast(message, undo) {
+    clearTimeout(toastTimer);
+    toastEl.hidden = false;
+    toastEl.firstElementChild.textContent = message;
+    toastEl.lastElementChild.hidden = !undo;
+    toastEl.lastElementChild.onclick = () => { toastEl.hidden = true; undo(); };
+    toastTimer = setTimeout(() => { toastEl.hidden = true; }, 8000);
+  }
+  function removeWithUndo(next, message) {
+    const gone = items.filter(i => !next.includes(i));
+    if (save(next)) toast(message, () => save([...items, ...gone.filter(g => !items.some(i => i.id === g.id))]));
+  }
+
+  // Ignores the second tap of a double tap, for buttons that would otherwise act twice.
+  let lastTap = 0;
+  const notTwice = action => () => {
+    if (Date.now() - lastTap < 1000) return;
+    lastTap = Date.now();
+    action();
+  };
 
   let items = [];
   let orders = [];
+  let oldFormat = false; // the document still holds arrays, see upgrade()
   let loaded = false; // true once the family document has arrived from Firestore
   let status = 'Loading the family list… The first time on a phone this needs a connection.'; // shown until loaded
   let lastSnapshot = ''; // skips redraws when only the sync state changed
@@ -529,7 +628,7 @@
     const span = document.createElement('span');
     const en = englishName(item);
     const he = hebrewOf(en) || item.he;
-    span.textContent = en;
+    span.append(Object.assign(document.createElement('bdi'), { textContent: en }));
     if (he) span.append(' ', Object.assign(document.createElement('bdi'), { className: 'he', textContent: `[${he}]` }));
     return span;
   }
@@ -544,16 +643,12 @@
     try { localStorage.setItem('basketry.yearState', JSON.stringify(yearState)); } catch { /* private window: the choice lasts this visit only */ }
   }
 
+  const toBuy = () => items.filter(i => !i.done).length;
   const itemCount = n => `${n} ${n === 1 ? 'item' : 'items'}`;
   const orderCount = n => `${n} ${n === 1 ? 'order' : 'orders'}`;
   // "12 items · 5 not bought"
   function orderCounts(o) {
     return `${itemCount(o.items.length)}${notBoughtCount(o) ? ` · ${notBoughtCount(o)} not bought` : ''}`;
-  }
-
-  // "08/10/2026 · 12 items · 5 not bought"
-  function orderLabel(o) {
-    return `${dmy(o.date)} · ${orderCounts(o)}`;
   }
 
   // Stored order dates are yyyy-mm-dd; show them as dd/mm/yyyy.
@@ -568,7 +663,7 @@
   // The tabs pick between the current list and saved orders; the search above the list only shows with the list of orders.
   function renderTabs() {
     const onOrders = view !== '';
-    tabCurrent.textContent = `Current list (${items.length})`;
+    tabCurrent.textContent = `Current list (${toBuy()})`;
     tabOrders.textContent = `Saved orders (${orders.length})`;
     tabOrders.disabled = orders.length === 0; // nothing to open yet
     tabCurrent.setAttribute('aria-selected', String(!onOrders));
@@ -666,12 +761,10 @@
     const copy = document.createElement('button');
     copy.type = 'button';
     copy.textContent = 'Copy this order to my list';
-    copy.addEventListener('click', () => {
-      items = copyOrderToList(items, order);
-      persist();
+    copy.addEventListener('click', notTwice(() => {
       view = '';
-      render();
-    });
+      if (save(copyOrderToList(items, order))) toast('Added to your list.');
+    }));
     const priceBtn = document.createElement('button');
     priceBtn.type = 'button';
     priceBtn.textContent = order.shufersal ? 'Refresh Shufersal prices' : 'Get Shufersal prices';
@@ -681,9 +774,7 @@
       try {
         const res = await fetchPrices({ names: order.items.filter(i => i.done).map(englishName) });
         // Look the order up again: a sync during the lookup replaces the order objects.
-        orders = orders.map(o => (o.id === order.id ? { ...o, shufersal: res.data.prices } : o));
-        persist();
-        render();
+        save(items, orders.map(o => (o.id === order.id ? { ...o, shufersal: res.data.prices } : o)));
       } catch (err) {
         console.error('Price lookup failed', err);
         priceBtn.disabled = false;
@@ -696,11 +787,9 @@
     del.textContent = pendingDelete === order.id ? 'Tap again to delete this order' : 'Delete this order';
     del.addEventListener('click', () => {
       if (pendingDelete !== order.id) { pendingDelete = order.id; render(); return; }
-      orders = deleteOrder(orders, order.id);
-      persist();
       pendingDelete = '';
       if (view === order.id) view = '';
-      render();
+      save(items, deleteOrder(orders, order.id));
     });
     copy.dataset.key = 'copy';
     priceBtn.dataset.key = 'price';
@@ -723,12 +812,32 @@
   function renderSidebar() {
     const current = document.getElementById('side-current');
     current.classList.toggle('active', view === '');
-    current.textContent = `Current list (${items.length})`;
+    current.textContent = `Current list (${toBuy()})`;
     current.onclick = () => { view = ''; render(); };
     renderOrders(document.getElementById('side-orders'), true);
   }
 
+  // Checked items move to the end of the list a moment later, so a second tap can't hit the row that slides up.
+  const justChecked = new Set();
+  let settle = 0;
+  function toggle(id) {
+    justChecked.add(id);
+    clearTimeout(settle);
+    settle = setTimeout(() => { justChecked.clear(); refresh(); }, 1500);
+    save(toggleItem(items, id));
+  }
+
+  // A redraw nobody asked for (another phone, a timer) waits while a quantity is being typed.
+  let waiting = false;
+  function refresh() {
+    const el = document.activeElement;
+    waiting = listEl.contains(el) && el.type === 'number' && el.value !== el.defaultValue;
+    if (!waiting) render();
+  }
+  listEl.addEventListener('focusout', () => setTimeout(() => { if (waiting) refresh(); }));
+
   function render() {
+    waiting = false;
     // The order shown may be gone: deleted here or on another phone.
     if (view === ALL_ORDERS ? orders.length === 0 : !findOrder(orders, view)) view = '';
     renderSidebar();
@@ -739,8 +848,9 @@
     const shown = order ? order.items : items;
 
     addForm.hidden = view !== '';
-    clearBtn.hidden = readOnly || items.length === 0;
-    footerEl.hidden = view === ALL_ORDERS || (!readOnly && items.length === 0);
+    footerEl.hidden = view !== '' || toBuy() === items.length;
+    countEl.hidden = view !== '' || items.length === 0;
+    countEl.textContent = `${toBuy()} to buy${toBuy() < items.length ? ` · ${items.length - toBuy()} checked` : ''}`;
     saveBtn.disabled = items.length === 0;
     saveBtn.hidden = view !== '' || items.length === 0;
 
@@ -758,7 +868,9 @@
       listEl.append(p);
     }
     // Items saved as "Other" before a product was in the groups are regrouped from their name.
-    for (const group of groupByCategory(shown.map(i => i.category === 'Other' ? { ...i, category: groupOf(englishName(i)) } : i))) {
+    const grouped = shown.map(i => i.category === 'Other' ? { ...i, category: groupOf(englishName(i)) } : i);
+    const inCart = readOnly ? [] : grouped.filter(i => i.done && !justChecked.has(i.id));
+    for (const group of [...groupByCategory(grouped.filter(i => !inCart.includes(i))), ...(inCart.length ? [{ category: 'Checked', items: inCart }] : [])]) {
       const h = document.createElement('h2');
       h.textContent = group.category;
       const ul = document.createElement('ul');
@@ -793,15 +905,15 @@
           const box = document.createElement('input');
           box.type = 'checkbox';
           box.checked = item.done;
-          box.addEventListener('change', () => update(toggleItem(items, item.id)));
+          box.addEventListener('change', () => toggle(item.id));
           label.append(box, ...[pic, txt].filter(Boolean));
         }
 
         const qty = document.createElement('span');
         qty.className = 'qty';
-        const amount = Object.assign(document.createElement('input'), { type: 'number', min: 1, value: item.qty, disabled: readOnly });
+        const amount = Object.assign(document.createElement('input'), { type: 'number', step: 'any', inputMode: 'decimal', defaultValue: item.qty, disabled: readOnly });
         amount.setAttribute('aria-label', `Quantity of ${item.name}`);
-        amount.addEventListener('change', () => update(setQty(items, item.id, amount.value)));
+        amount.addEventListener('change', () => save(setQty(items, item.id, amount.value)));
         qty.append('× ', amount);
         if (!readOnly) {
           // Phones show no arrows on a number box, so touch screens get their own (hidden where the browser draws them).
@@ -809,7 +921,7 @@
           for (const [text, label, change] of [['▲', 'More', 1], ['▼', 'Less', -1]]) {
             const b = Object.assign(document.createElement('button'), { type: 'button', textContent: text });
             b.setAttribute('aria-label', `${label} ${item.name}`);
-            b.addEventListener('click', () => update(setQty(items, item.id, Number(item.qty) + change)));
+            b.addEventListener('click', () => { if (item.qty + change > 0) save(setQty(items, item.id, item.qty + change)); });
             steps.append(b);
           }
           qty.append(steps);
@@ -822,7 +934,7 @@
           del.type = 'button';
           del.textContent = '✕';
           del.setAttribute('aria-label', `Remove ${item.name}`);
-          del.addEventListener('click', () => update(removeItem(items, item.id)));
+          del.addEventListener('click', () => removeWithUndo(removeItem(items, item.id), `${englishName(item)} removed.`));
           li.append(del);
         }
         ul.append(li);
@@ -850,17 +962,7 @@
       actions.append(copy, priceBtn, del);
       card.append(date, meta, pricesLine(order), actions);
       listEl.prepend(card);
-      countEl.textContent = orderLabel(order);
-    } else {
-      const open = items.filter(i => !i.done).length;
-      countEl.textContent = `${itemCount(items.length)} · ${open} to buy`;
     }
-  }
-
-  function update(next) {
-    items = next;
-    persist();
-    render();
   }
 
   tabCurrent.addEventListener('click', () => {
@@ -895,25 +997,53 @@
     });
   }
 
-  saveBtn.addEventListener('click', () => {
-    orders = saveOrder(orders, items);  // every item is recorded; unbought ones show a "not bought" tag
-    items = clearDone(items);  // unbought items carry over to the new list
-    persist();
-    render();
-  });
+  saveBtn.addEventListener('click', notTwice(() => {
+    // Every item is recorded, unbought ones with a "not bought" tag; those carry over to the new list.
+    if (save(clearDone(items), saveOrder(orders, items))) toast('Order saved.');
+  }));
 
   addForm.addEventListener('submit', e => {
     e.preventDefault();
     const f = e.currentTarget;
     const { name, he } = bilingual(f.elements.name.value);
-    update(addItem(items, name, groupOf(name), f.elements.qty.value, he, who));
+    save(addItem(items, name, groupOf(name), f.elements.qty.value, he, who));
     f.reset();
     syncAdd();
     suggestEl.hidden = true;
     nameInput.focus();
   });
 
-  clearBtn.addEventListener('click', () => update(clearDone(items)));
+  clearBtn.addEventListener('click', () => removeWithUndo(clearDone(items), 'Checked items cleared.'));
+
+  // Windows close with Back and with a tap outside them, as well as their Close button and Esc.
+  function showDialog(dialog) {
+    dialog.showModal();
+    if (!history.state?.dialog) history.pushState({ dialog: true }, '');
+  }
+  let steppingBack = false; // we asked for the step back, the user did not
+  if (history.state?.dialog) history.replaceState(null, ''); // reloaded with a window open
+  addEventListener('popstate', () => {
+    const ours = steppingBack;
+    steppingBack = false;
+    // No leaving halfway through a family code move, and a window opened while we stepped back stays.
+    if (moving || (ours && document.querySelector('dialog[open]'))) { history.pushState({ dialog: true }, ''); return; }
+    document.querySelector('dialog[open]')?.close();
+  });
+  for (const dialog of document.querySelectorAll('dialog')) {
+    const outside = e => {
+      const box = dialog.getBoundingClientRect();
+      return e.target === dialog && (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom);
+    };
+    let pressedOutside = false; // selecting text and letting go outside must not close it
+    dialog.addEventListener('pointerdown', e => { pressedOutside = outside(e); });
+    dialog.addEventListener('click', e => { if (pressedOutside && outside(e) && !moving) dialog.close(); });
+    // "close" can arrive late, after another window opened or closed: step back once, and only when none is open.
+    dialog.addEventListener('close', () => {
+      if (steppingBack || !history.state?.dialog || document.querySelector('dialog[open]')) return;
+      steppingBack = true;
+      history.back();
+    });
+  }
 
   // Tap a list picture to see it large; the click must not toggle the item's checkbox.
   const zoom = document.getElementById('zoom');
@@ -923,7 +1053,7 @@
     e.preventDefault();
     zoomImg.src = e.target.src;
     zoomImg.alt = e.target.closest('li').querySelector('.txt span').textContent;
-    zoom.showModal();
+    showDialog(zoom);
   });
   zoom.addEventListener('click', () => zoom.close());
 
@@ -944,11 +1074,8 @@
     document.getElementById('family-now').textContent = family;
     familyForm.reset();
     resetFamily(message);
-    if (!familyDialog.open) familyDialog.showModal();
+    if (!familyDialog.open) showDialog(familyDialog);
   }
-  // Firestore waits for a connection without end; give up after 10 seconds.
-  const inTime = promise => Promise.race([promise, new Promise((_, fail) => setTimeout(() => fail(new Error('No connection')), 10000))]);
-
   async function checkCode(code) {
     const target = await inTime(getDocFromServer(doc(db, 'families', code)));
     const step = codeStep(code, family, target.data(), loaded);
@@ -975,7 +1102,7 @@
       const from = await tx.get(ref);
       const to = await tx.get(target);
       if (to.exists() || from.data()?.moved) throw new Error('The codes changed in the meantime');
-      tx.set(target, from.data() ?? { items: [], orders: [] });
+      tx.set(target, from.data() ?? { items: {}, orders: {} });
       tx.set(ref, { items: [], orders: [], moved: true });
       // shortcut: one transaction holds 10 MB, about 200 products with pictures; move them in batches beyond that.
       for (const p of products) {
@@ -1102,7 +1229,7 @@
     productQuery.value = '';
     showTab('add');
     renderMine();
-    productDialog.showModal();
+    showDialog(productDialog);
   }
   document.getElementById('product-tab-add').addEventListener('click', () => { if (productForm.hidden) fillProduct(null); showTab('add'); });
   document.getElementById('product-tab-list').addEventListener('click', () => { fillProduct(null); productListMsg.textContent = ''; showTab('list'); renderMine(); });
@@ -1197,17 +1324,30 @@
       products = snap.docs.map(d => d.data()).filter(p => typeof p.en === 'string');
       productsState = 'ready';
       applyProducts(products);
-      render();
+      refresh();
       renderMine();
     }, err => {
       console.error('Products failed to load', err);
       productsState = productsState === 'ready' ? 'ready' : 'off';
     });
   }
+  // Says so when the phone has no connection. Firestore reports cached data for a moment on every start, so wait a little.
+  const offlineEl = document.getElementById('offline');
+  let cachedSince = 0; // 0 while in step with the server
+  function showConnection() {
+    const offline = loaded && (!navigator.onLine || (cachedSince > 0 && Date.now() - cachedSince >= 4000));
+    if (offline === !offlineEl.hidden) return;
+    offlineEl.hidden = !offline;
+    offlineEl.textContent = offline ? 'No connection. Your changes are kept on this phone and sent when it is back.' : '';
+  }
+  setInterval(showConnection, 2000);
+  for (const type of ['online', 'offline']) addEventListener(type, showConnection);
+
   // includeMetadataChanges: without it, the server confirming that a new family has no list yet is never reported.
   signInAnonymously(auth)
     .then(() => { watchProducts(); onSnapshot(ref, { includeMetadataChanges: true }, snap => {
       const data = snap.data();
+      cachedSince = snap.metadata.fromCache ? cachedSince || Date.now() : 0;
       // Offline with no local copy also looks empty; only the server can say the family has no list yet.
       if (!data && snap.metadata.fromCache) return;
       if (data?.moved) {
@@ -1225,10 +1365,13 @@
       const seen = JSON.stringify(data ?? null);
       if (loaded && seen === lastSnapshot) return;
       lastSnapshot = seen;
-      if (data) { items = data.items ?? []; orders = data.orders ?? []; }
+      items = itemList(data?.items);
+      orders = orderList(data?.orders);
+      oldFormat = isOldFormat(data);
       loaded = true;
+      if (oldFormat) upgrade();
       syncAdd();
-      render();
+      refresh();
     }, connectionFailed); })
     .catch(connectionFailed);
 

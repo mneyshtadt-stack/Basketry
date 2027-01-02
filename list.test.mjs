@@ -94,11 +94,19 @@ test('adding the same product again makes one row with the quantities added', ()
 test('a bought product added again is due again', () => {
   let items = addItem([], 'Milk');
   items = toggleItem(items, items[0].id);
-  items = addItem(items, 'Milk');
+  items = addItem(setQty(items, items[0].id, 2), 'Milk', 'Other', 1);
   assert.equal(items[0].done, false);
+  assert.equal(items[0].qty, 1); // the 2 already bought are not due again
 });
 
-test('setQty changes one row and clamps to at least 1', () => {
+test('decimal quantities are kept in both places, without rounding noise', () => {
+  let items = addItem(addItem([], 'Flour', 'Pantry', '1.1'), 'Flour', 'Pantry', 2.2);
+  assert.equal(items[0].qty, 3.3);
+  items = setQty(items, items[0].id, '0.5');
+  assert.equal(items[0].qty, 0.5);
+});
+
+test('setQty changes one row; zero becomes 1', () => {
   let items = addItem(addItem([], 'Milk'), 'Bread');
   items = setQty(items, items[1].id, '4');
   assert.deepEqual(items.map(i => i.qty), [1, 4]);
