@@ -34,6 +34,13 @@ test('a removed product disappears, built-in or not', () => {
   assert.equal(findProduct('brown sugar').he, 'סוכר חום');
 });
 
+test('a change or removal also reaches the plural name of the product', () => {
+  applyProducts([{ en: 'banana', he: '', group: 'Fruits', pic: PIC }, { en: 'strawberry', removed: true }]);
+  assert.equal(ICON_FOR.bananas, PIC);
+  assert.equal(findProduct('strawberries'), undefined);
+  assert.ok(ICON_FOR.potatoes);
+});
+
 test('pictures from other sites and broken records are ignored', () => {
   applyProducts([{ ...capers, pic: 'https://example.com/a.jpg' }, null, {}, { en: 5 }]);
   assert.equal(ICON_FOR.capers, undefined);

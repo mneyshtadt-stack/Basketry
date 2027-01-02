@@ -129,9 +129,15 @@
   dialog.family label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
   input[type="file"] { width: 100%; padding: 9px 12px; font-weight: 400; }
   #product-img { width: 120px; height: 120px; align-self: center; border-radius: 50%; object-fit: cover; }
-  #product-del { color: var(--danger); }
-  #product-mine .side-item { display: flex; align-items: center; gap: 12px; }
-  #product-mine .avatar { width: 44px; height: 44px; font-size: .9rem; }
+  dialog.family .seg { margin: 12px 0 16px; }
+  .dialog-head { display: flex; justify-content: space-between; align-items: center; }
+  #product-query { width: 100%; margin: 12px 0 8px; }
+  #product-list-msg:not(:empty) { margin-bottom: 10px; }
+  .product-row { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding: 6px 0; }
+  .product-row .side-item { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 6px 4px; overflow-wrap: anywhere; }
+  .product-row .avatar { width: 44px; height: 44px; font-size: .9rem; }
+  .product-row .delete { flex: none; background: transparent; color: var(--danger); border-color: var(--danger); font-size: .9rem; padding: 0 12px; }
+  .product-row .delete.armed { background: var(--danger); color: var(--card); }
   .phone-foot { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
   .joining .phone-foot { display: none; }
   dialog.zoom { cursor: zoom-out; border: 0; padding: 0; background: transparent; max-width: 92vw; max-height: 92vh; }
@@ -197,7 +203,7 @@
     <div>
       <div class="side-label">LISTS</div>
       <button class="side-item" id="side-current" type="button">Current list</button>
-      <button class="side-item" id="side-product" type="button">Add product</button>
+      <button class="side-item" id="side-product" type="button">Add or delete products</button>
     </div>
     <div>
       <div class="side-label">SAVED ORDERS</div>
@@ -241,24 +247,32 @@
     <span class="qty" id="count"></span>
   </footer>
   <div class="phone-foot">
-    <button class="ghost" id="product-open" type="button">Add product</button>
+    <button class="ghost" id="product-open" type="button">Add or delete products</button>
     <button class="ghost" id="family-open" type="button">Family code</button>
   </div>
 </main>
 <dialog class="family" id="product" aria-labelledby="product-title">
+  <div class="dialog-head"><h2 id="product-title">Products</h2><button class="ghost" type="button" id="product-close">Close</button></div>
+  <div class="seg" role="tablist" aria-label="What to do">
+    <button type="button" role="tab" id="product-tab-add" aria-controls="product-form">Add</button>
+    <button type="button" role="tab" id="product-tab-list" aria-controls="product-manage">Change or delete</button>
+  </div>
   <form id="product-form">
-    <h2 id="product-title"></h2>
+    <p id="product-hint"></p>
     <img id="product-img" alt="Chosen picture" hidden>
     <label>Picture <input name="pic" type="file" accept="image/*"></label>
     <label>English name <input name="en" autocomplete="off" maxlength="60" required></label>
     <label>Hebrew name <input name="he" dir="rtl" autocomplete="off" maxlength="60"></label>
     <label>Group <select name="group"></select></label>
     <p class="order-meta" id="product-msg" role="status"></p>
-    <button type="submit" id="product-save">Save</button>
-    <button class="ghost" type="button" id="product-del" hidden></button>
-    <button class="ghost" type="button" id="product-close">Close</button>
-    <div id="product-mine"></div>
+    <button type="submit" id="product-save"></button>
   </form>
+  <div id="product-manage">
+    <p>Find the product, then tap <strong>Delete</strong> to remove it, or tap its name to change it.</p>
+    <input type="search" id="product-query" placeholder="Find a product" aria-label="Find a product (English or Hebrew)" dir="auto" autocomplete="off">
+    <p class="order-meta" id="product-list-msg" role="status"></p>
+    <div id="product-rows"></div>
+  </div>
 </dialog>
 <dialog class="family" id="family" aria-labelledby="family-title">
   <form id="family-form">
@@ -387,6 +401,7 @@
   }
   // Products removed from the dictionary: old lists and orders keep them, but they are not suggested again.
   const REMOVED = ['coffee', 'קפה'];
+  const isRemoved = n => REMOVED.includes(n) || products.some(p => p.removed && [p.en, `${p.en}s`, `${p.en}es`, p.en.replace(/y$/, 'ies')].includes(n));
   const ownProducts = () => products.filter(p => !p.removed);
   function renderSuggestions() {
     knownNames = dropPlurals(suggestNames([
@@ -396,7 +411,7 @@
       ...ownProducts().map(p => p.en),
       ...items.map(englishName),
       ...orders.flatMap(o => o.items.map(englishName)),
-    ])).filter(n => findProduct(n.toLowerCase()) || !(REMOVED.includes(n.toLowerCase()) || products.some(p => p.removed && p.en === n.toLowerCase())));
+    ])).filter(n => findProduct(n.toLowerCase()) || !isRemoved(n.toLowerCase()));
   }
 
   const nameInput = addForm.elements.name;
@@ -1001,13 +1016,15 @@
   const productForm = document.getElementById('product-form');
   const productMsg = document.getElementById('product-msg');
   const productImg = document.getElementById('product-img');
-  const productDel = document.getElementById('product-del');
+  const productQuery = document.getElementById('product-query');
+  const productListMsg = document.getElementById('product-list-msg');
   const productSave = document.getElementById('product-save');
   const field = productForm.elements;
   field.group.append(...CATEGORIES.map(c => new Option(c, c)));
-  let editing = ''; // the product picked from "Your products", '' when adding
+  let editing = ''; // the product being changed, '' when adding
   let filled = null; // the known product whose details were filled in after its name was typed
   let pic = ''; // the picture to save
+  let armed = ''; // the product whose Delete was tapped once
   const productDoc = (en, code = family) => doc(db, 'families', code, 'products', en.replaceAll('/', '-'));
 
   function setPic(src) {
@@ -1015,43 +1032,81 @@
     productImg.hidden = !src;
     if (src) productImg.src = src; else productImg.removeAttribute('src');
   }
-  function showDelete(en) {
-    productDel.hidden = !en;
-    productDel.dataset.armed = '';
-    productDel.textContent = en ? `Delete ${cap(en)}` : '';
+  function showTab(name) {
+    armed = '';
+    productForm.hidden = name !== 'add';
+    document.getElementById('product-manage').hidden = name !== 'list';
+    for (const tab of ['add', 'list']) document.getElementById(`product-tab-${tab}`).setAttribute('aria-selected', String(tab === name));
+    productDialog.scrollTop = 0;
   }
-  // Shows a product in the form, or an empty form for a new one.
+  // Shows a product in the form to change it, or an empty form for a new one.
   function fillProduct(p, message = '') {
     productForm.reset();
     editing = p?.en ?? '';
     filled = null;
-    document.getElementById('product-title').textContent = p ? 'Change product' : 'Add product';
+    document.getElementById('product-tab-add').textContent = p ? 'Change' : 'Add';
+    document.getElementById('product-hint').textContent = p ? `Change ${cap(p.en)}, then tap Save. Every family phone gets the change.`
+      : 'Type the name, add a picture if you like, then tap Save. Every family phone gets it.';
+    productSave.textContent = p ? 'Save changes' : 'Save new product';
     field.en.value = p ? cap(p.en) : '';
     field.he.value = p?.he ?? '';
     field.group.value = p?.group ?? 'Pantry';
     setPic(p?.pic ?? '');
-    showDelete(editing);
     productMsg.textContent = message;
   }
+  // The products to change or delete: the family's own, or every product that matches the search.
   function renderMine() {
-    const mine = ownProducts().sort((a, b) => a.en.localeCompare(b.en)).map(({ en }) => {
+    const query = productQuery.value.trim();
+    const own = ownProducts().map(p => cap(p.en)).sort((a, b) => a.localeCompare(b));
+    const names = !query ? own
+      : /[\u0590-\u05FF]/.test(query) ? matchHebrew(query)
+      : suggestMatches(knownNames.filter(n => findProduct(n.toLowerCase()) || own.includes(n)), query, Infinity);
+    const rows = names.map(name => {
+      const en = name.toLowerCase();
       const p = findProduct(en) ?? { en, he: '', group: 'Other', pic: '' };
-      const b = Object.assign(document.createElement('button'), { type: 'button', className: 'side-item' });
+      const row = Object.assign(document.createElement('div'), { className: 'product-row' });
+      const change = Object.assign(document.createElement('button'), { type: 'button', className: 'side-item' });
       const face = document.createElement(p.pic ? 'img' : 'span');
       face.className = p.pic ? 'avatar pic' : 'avatar';
-      if (p.pic) Object.assign(face, { src: p.pic, alt: '' }); else face.textContent = en[0].toUpperCase();
-      b.append(face, nameSpan({ name: en }));
-      b.addEventListener('click', () => { fillProduct(p); productDialog.scrollTop = 0; field.en.focus(); });
-      return b;
+      if (p.pic) Object.assign(face, { src: p.pic, alt: '' }); else face.textContent = name[0];
+      change.append(face, nameSpan({ name: en }));
+      change.setAttribute('aria-label', `Change ${name}`);
+      change.addEventListener('click', () => { fillProduct(p); showTab('add'); });
+      const del = Object.assign(document.createElement('button'), { type: 'button', className: `delete${armed === en ? ' armed' : ''}`, textContent: armed === en ? 'Yes, delete' : 'Delete' });
+      del.setAttribute('aria-label', `${del.textContent} ${name}`);
+      del.addEventListener('click', () => {
+        if (armed !== en) {
+          armed = en;
+          productListMsg.textContent = `Delete ${name} for the whole family? Tap "Yes, delete".`;
+          renderMine();
+          document.querySelector('#product-rows .armed').focus();
+          return;
+        }
+        armed = '';
+        productListMsg.textContent = `${name} is deleted. Lists and orders that have it keep it.`;
+        saveProducts([{ en, removed: true }], name, productListMsg);
+        renderMine();
+        productQuery.focus();
+      });
+      row.append(change, del);
+      return row;
     });
-    const title = Object.assign(document.createElement('div'), { className: 'side-label', textContent: 'Your products' });
-    document.getElementById('product-mine').replaceChildren(...(mine.length ? [title, ...mine] : []));
+    const title = Object.assign(document.createElement('div'), { className: 'side-label' });
+    title.textContent = query ? (rows.length ? '' : 'No product with this name') : own.length ? 'Your products' : '';
+    document.getElementById('product-rows').replaceChildren(...(title.textContent ? [title] : []), ...rows);
   }
   function openProduct() {
-    fillProduct(null, productsState === 'off' ? 'Products can\'t be saved yet: the new firestore.rules must be published first.' : '');
+    const message = productsState === 'off' ? 'Products can\'t be saved yet: the new firestore.rules must be published first.' : '';
+    fillProduct(null, message);
+    productListMsg.textContent = message;
+    productQuery.value = '';
+    showTab('add');
     renderMine();
     productDialog.showModal();
   }
+  document.getElementById('product-tab-add').addEventListener('click', () => { if (productForm.hidden) fillProduct(null); showTab('add'); });
+  document.getElementById('product-tab-list').addEventListener('click', () => { fillProduct(null); productListMsg.textContent = ''; showTab('list'); renderMine(); });
+  productQuery.addEventListener('input', () => { armed = ''; productListMsg.textContent = ''; renderMine(); });
 
   // Shrinks a picture to a small JPEG. One on a white background gets a margin, so the round frame doesn't cut the product.
   async function shrinkPicture(file) {
@@ -1103,19 +1158,17 @@
       field.group.value = filled.group;
       if (!pic) setPic(filled.pic);
     }
-    showDelete(filled?.en);
-    productMsg.textContent = filled ? `${cap(filled.en)} is already in the app. Saving changes it for the whole family.` : '';
+    productMsg.textContent = filled ? `${cap(filled.en)} is already in the app. Saving changes it. To delete it, tap "Change or delete" above.` : '';
   });
 
   // Not awaited: offline, the change is kept on the phone and sent later.
-  function saveProducts(changed, name, done) {
+  function saveProducts(changed, name, msgEl) {
     const batch = writeBatch(db);
     for (const p of changed) batch.set(productDoc(p.en), p);
     batch.commit().catch(err => {
       console.error('Product save failed', err);
-      productMsg.textContent = `The change to ${name} was not saved. Try again.`;
+      msgEl.textContent = `The change to ${name} was not saved. Try again.`;
     });
-    fillProduct(null, done);
   }
   productForm.addEventListener('submit', e => {
     e.preventDefault();
@@ -1123,16 +1176,8 @@
     const problem = productProblem(p, editing);
     if (problem) { productMsg.textContent = problem; return; }
     const renamed = editing && editing !== p.en ? [{ en: editing, removed: true }] : [];
-    saveProducts([p, ...renamed], cap(p.en), `${cap(p.en)} is saved for the whole family.`);
-  });
-  productDel.addEventListener('click', () => {
-    const en = editing || filled.en;
-    if (!productDel.dataset.armed) {
-      productDel.dataset.armed = 'yes';
-      productDel.textContent = `Tap again to delete ${cap(en)}`;
-      return;
-    }
-    saveProducts([{ en, removed: true }], cap(en), `${cap(en)} is deleted. Lists and orders that have it keep it.`);
+    fillProduct(null, `${cap(p.en)} is saved for the whole family.`);
+    saveProducts([p, ...renamed], cap(p.en), productMsg);
   });
   document.getElementById('product-close').addEventListener('click', () => productDialog.close());
   for (const id of ['product-open', 'side-product']) document.getElementById(id).addEventListener('click', openProduct);

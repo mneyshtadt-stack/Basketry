@@ -6,6 +6,10 @@ import { ICON_FOR } from './icons.js';
 const BUILT_IN = { he: { ...HE_TO_EN }, pics: { ...ICON_FOR }, groups: Object.entries(GROUP_FOR) };
 const HEBREW = /[\u0590-\u05FF]/;
 
+// "banana" gives "bananas", "potatoes" and "strawberries" style plurals; some built-in pictures are also listed under the plural.
+const plurals = en => [`${en}s`, `${en}es`, en.replace(/y$/, 'ies')].filter(n => n !== en);
+const isPluralPic = n => n in BUILT_IN.pics && !BUILT_IN.groups.some(([, names]) => names.includes(n));
+
 // How a name is stored and compared: lower case, single spaces.
 export function productKey(name) {
   return String(name ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
@@ -25,8 +29,10 @@ export function applyProducts(products) {
   // The family's Hebrew comes first, because the first label of a product is the one shown.
   refill(HE_TO_EN, { ...he, ...Object.fromEntries(Object.entries(BUILT_IN.he).filter(([, en]) => !gone(en))), ...he });
   // Only pictures made by this app or shipped with it, never an address of another site.
-  const pics = own.filter(p => /^(data:image\/|photos\/)/.test(p.pic)).map(p => [p.en, p.pic]);
-  refill(ICON_FOR, Object.fromEntries([...Object.entries(BUILT_IN.pics).filter(([en]) => !gone(en)), ...pics]));
+  const pics = own.filter(p => /^(data:image\/|photos\/)/.test(p.pic))
+    .flatMap(p => [p.en, ...plurals(p.en).filter(isPluralPic)].map(en => [en, p.pic]));
+  const goneToo = new Set([...changed.values()].filter(p => p.removed).flatMap(p => [p.en, ...plurals(p.en).filter(isPluralPic)]));
+  refill(ICON_FOR, Object.fromEntries([...Object.entries(BUILT_IN.pics).filter(([en]) => !goneToo.has(en)), ...pics]));
   for (const [group, names] of BUILT_IN.groups) {
     GROUP_FOR[group] = [...names.filter(en => !changed.has(en)), ...own.filter(p => p.group === group).map(p => p.en)];
   }

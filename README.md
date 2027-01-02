@@ -87,7 +87,7 @@ After changing `grocery.html`, copy it over `index.html` so both stay identical.
 
 ### Adding a product
 
-In the app, tap **Add product**: picture, English name, Hebrew name, group. Every phone in the family gets it at once, with no deploy.
+In the app, tap **Add or delete products**: picture, English name, Hebrew name, group. Every phone in the family gets it at once, with no deploy. The **Change or delete** tab finds any product, built-in ones too.
 
 To build a product in for everyone who uses the code:
 
