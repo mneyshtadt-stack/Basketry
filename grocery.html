@@ -70,7 +70,7 @@
     body:not(.joining) main { max-width: 1100px; display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: 32px; align-items: start; }
     main > aside.side { display: flex; flex-direction: column; gap: 20px; grid-row: 1 / span 30; position: sticky; top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 16px; box-shadow: var(--shadow); }
     main > :not(aside.side) { grid-column: 2; min-width: 0; }
-    body:not(.joining) main > h1, main > #family-open { display: none; }
+    body:not(.joining) main > h1, main > .phone-foot { display: none; }
   }
   .side-brand { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; }
   .side-label { font-size: 12px; font-weight: 600; letter-spacing: .05em; color: var(--muted); margin-bottom: 6px; }
@@ -127,8 +127,13 @@
   dialog.family form { flex-direction: column; gap: 12px; margin: 0; }
   dialog.family p { margin: 0; overflow-wrap: anywhere; }
   dialog.family label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
-  #family-open { display: block; margin: 12px auto 0; }
-  .joining #family-open { display: none; }
+  input[type="file"] { width: 100%; padding: 9px 12px; font-weight: 400; }
+  #product-img { width: 120px; height: 120px; align-self: center; border-radius: 50%; object-fit: cover; }
+  #product-del { color: var(--danger); }
+  #product-mine .side-item { display: flex; align-items: center; gap: 12px; }
+  #product-mine .avatar { width: 44px; height: 44px; font-size: .9rem; }
+  .phone-foot { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+  .joining .phone-foot { display: none; }
   dialog.zoom { cursor: zoom-out; border: 0; padding: 0; background: transparent; max-width: 92vw; max-height: 92vh; }
   dialog.zoom::backdrop { background: rgba(0, 0, 0, .75); }
   dialog.zoom img { display: block; max-width: 92vw; max-height: 85vh; border-radius: var(--radius); }
@@ -192,6 +197,7 @@
     <div>
       <div class="side-label">LISTS</div>
       <button class="side-item" id="side-current" type="button">Current list</button>
+      <button class="side-item" id="side-product" type="button">Add product</button>
     </div>
     <div>
       <div class="side-label">SAVED ORDERS</div>
@@ -234,8 +240,26 @@
     <button class="ghost" id="clear" type="button">Clear checked</button>
     <span class="qty" id="count"></span>
   </footer>
-  <button class="ghost" id="family-open" type="button">Family code</button>
+  <div class="phone-foot">
+    <button class="ghost" id="product-open" type="button">Add product</button>
+    <button class="ghost" id="family-open" type="button">Family code</button>
+  </div>
 </main>
+<dialog class="family" id="product" aria-labelledby="product-title">
+  <form id="product-form">
+    <h2 id="product-title"></h2>
+    <img id="product-img" alt="Chosen picture" hidden>
+    <label>Picture <input name="pic" type="file" accept="image/*"></label>
+    <label>English name <input name="en" autocomplete="off" maxlength="60" required></label>
+    <label>Hebrew name <input name="he" dir="rtl" autocomplete="off" maxlength="60"></label>
+    <label>Group <select name="group"></select></label>
+    <p class="order-meta" id="product-msg" role="status"></p>
+    <button type="submit" id="product-save">Save</button>
+    <button class="ghost" type="button" id="product-del" hidden></button>
+    <button class="ghost" type="button" id="product-close">Close</button>
+    <div id="product-mine"></div>
+  </form>
+</dialog>
 <dialog class="family" id="family" aria-labelledby="family-title">
   <form id="family-form">
     <h2 id="family-title">Family code</h2>
@@ -251,10 +275,11 @@
   import { addItem, toggleItem, removeItem, setQty, clearDone, groupByCategory, suggestNames, suggestMatches, cleanCode, codeStep, CATEGORIES } from './list.js';
   import { bilingual, HE_TO_EN, groupOf, GROUP_FOR, hebrewOf, uniqueByName } from './translate.js';
   import { ICON_FOR } from './icons.js';
+  import { applyProducts, findProduct, productKey, productProblem } from './products.js';
   import { saveOrder, findOrder, copyOrderToList, deleteOrder, searchOrders, ordersByMonth, notBoughtCount, splitRecent, ordersByYear } from './orders.js';
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js';
   import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js';
-  import { initializeFirestore, persistentLocalCache, doc, onSnapshot, setDoc, getDocFromServer, runTransaction, waitForPendingWrites } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js';
+  import { initializeFirestore, persistentLocalCache, collection, doc, onSnapshot, writeBatch, setDoc, getDocFromServer, runTransaction, waitForPendingWrites } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js';
   import { getFunctions, httpsCallable } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-functions.js';
 
   // Public project identifiers, not secrets. Access is controlled by the Firestore security rules.
@@ -316,6 +341,8 @@
   let status = 'Loading the family list… The first time on a phone this needs a connection.'; // shown until loaded
   let lastSnapshot = ''; // skips redraws when only the sync state changed
   const ALL_ORDERS = 'orders'; // the list of saved orders, shown in the page on screens without the sidebar
+  let products = []; // the family's own products (products.js), one document each
+  let productsState = 'loading'; // then 'ready', or 'off' when the database refuses them
   let view = ''; // '' = current list, ALL_ORDERS, or the id of one order shown in full
   let pendingDelete = ''; // order id waiting for a second tap to delete
   let orderQuery = ''; // item name typed in either order search
@@ -359,15 +386,17 @@
     return [...best.values()];
   }
   // Products removed from the dictionary: old lists and orders keep them, but they are not suggested again.
-  const REMOVED = ['Coffee', 'קפה'];
+  const REMOVED = ['coffee', 'קפה'];
+  const ownProducts = () => products.filter(p => !p.removed);
   function renderSuggestions() {
     knownNames = dropPlurals(suggestNames([
       ...Object.values(HE_TO_EN),
       ...Object.values(GROUP_FOR).flat(),
       ...shortestPerPhoto(),
+      ...ownProducts().map(p => p.en),
       ...items.map(englishName),
       ...orders.flatMap(o => o.items.map(englishName)),
-    ])).filter(n => !REMOVED.includes(n));
+    ])).filter(n => findProduct(n.toLowerCase()) || !(REMOVED.includes(n.toLowerCase()) || products.some(p => p.removed && p.en === n.toLowerCase())));
   }
 
   const nameInput = addForm.elements.name;
@@ -914,7 +943,7 @@
       missing: 'No list uses this code. Check the spelling.',
       short: 'Use at least 10 characters, so the code is hard to guess.',
       join: `A list with the code "${code}" already exists. Switch this phone to it?${loaded ? ` Your current list stays under "${family}".` : ''}`,
-      move: `Move your list and saved orders to "${code}"? "${family}" stops working, and everyone else has to enter the new code once.`,
+      move: `Move your list, saved orders and products to "${code}"? "${family}" stops working, and everyone else has to enter the new code once.`,
     };
     resetFamily(messages[step]);
     if (step !== 'join' && step !== 'move') return;
@@ -925,6 +954,7 @@
   // Copies the list to the new code and empties the old one, both or neither.
   async function moveFamily(code) {
     await inTime(waitForPendingWrites(db)); // this phone's latest changes must be part of the move
+    if (productsState === 'loading') throw new Error('The products have not loaded yet');
     await runTransaction(db, async tx => {
       const target = doc(db, 'families', code);
       const from = await tx.get(ref);
@@ -932,6 +962,11 @@
       if (to.exists() || from.data()?.moved) throw new Error('The codes changed in the meantime');
       tx.set(target, from.data() ?? { items: [], orders: [] });
       tx.set(ref, { items: [], orders: [], moved: true });
+      // shortcut: one transaction holds 10 MB, about 200 products with pictures; move them in batches beyond that.
+      for (const p of products) {
+        tx.set(productDoc(p.en, code), p);
+        tx.delete(productDoc(p.en));
+      }
     });
   }
 
@@ -961,6 +996,147 @@
   document.getElementById('family-close').addEventListener('click', () => { if (!moving) familyDialog.close(); });
   // No leaving halfway through a move.
   familyDialog.addEventListener('cancel', e => { if (moving) e.preventDefault(); });
+  // Add product dialog: adds or changes a product for the whole family, without a new version of the app.
+  const productDialog = document.getElementById('product');
+  const productForm = document.getElementById('product-form');
+  const productMsg = document.getElementById('product-msg');
+  const productImg = document.getElementById('product-img');
+  const productDel = document.getElementById('product-del');
+  const productSave = document.getElementById('product-save');
+  const field = productForm.elements;
+  field.group.append(...CATEGORIES.map(c => new Option(c, c)));
+  let editing = ''; // the product picked from "Your products", '' when adding
+  let filled = null; // the known product whose details were filled in after its name was typed
+  let pic = ''; // the picture to save
+  const productDoc = (en, code = family) => doc(db, 'families', code, 'products', en.replaceAll('/', '-'));
+
+  function setPic(src) {
+    pic = src;
+    productImg.hidden = !src;
+    if (src) productImg.src = src; else productImg.removeAttribute('src');
+  }
+  function showDelete(en) {
+    productDel.hidden = !en;
+    productDel.dataset.armed = '';
+    productDel.textContent = en ? `Delete ${cap(en)}` : '';
+  }
+  // Shows a product in the form, or an empty form for a new one.
+  function fillProduct(p, message = '') {
+    productForm.reset();
+    editing = p?.en ?? '';
+    filled = null;
+    document.getElementById('product-title').textContent = p ? 'Change product' : 'Add product';
+    field.en.value = p ? cap(p.en) : '';
+    field.he.value = p?.he ?? '';
+    field.group.value = p?.group ?? 'Pantry';
+    setPic(p?.pic ?? '');
+    showDelete(editing);
+    productMsg.textContent = message;
+  }
+  function renderMine() {
+    const mine = ownProducts().sort((a, b) => a.en.localeCompare(b.en)).map(({ en }) => {
+      const p = findProduct(en) ?? { en, he: '', group: 'Other', pic: '' };
+      const b = Object.assign(document.createElement('button'), { type: 'button', className: 'side-item' });
+      const face = document.createElement(p.pic ? 'img' : 'span');
+      face.className = p.pic ? 'avatar pic' : 'avatar';
+      if (p.pic) Object.assign(face, { src: p.pic, alt: '' }); else face.textContent = en[0].toUpperCase();
+      b.append(face, nameSpan({ name: en }));
+      b.addEventListener('click', () => { fillProduct(p); productDialog.scrollTop = 0; field.en.focus(); });
+      return b;
+    });
+    const title = Object.assign(document.createElement('div'), { className: 'side-label', textContent: 'Your products' });
+    document.getElementById('product-mine').replaceChildren(...(mine.length ? [title, ...mine] : []));
+  }
+  function openProduct() {
+    fillProduct(null, productsState === 'off' ? 'Products can\'t be saved yet: the new firestore.rules must be published first.' : '');
+    renderMine();
+    productDialog.showModal();
+  }
+
+  // Shrinks a picture to a small JPEG. One on a white background gets a margin, so the round frame doesn't cut the product.
+  async function shrinkPicture(file) {
+    const bitmap = await createImageBitmap(file);
+    const size = 400;
+    const canvas = Object.assign(document.createElement('canvas'), { width: size, height: size });
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const draw = scale => {
+      const [w, h] = [bitmap.width * scale, bitmap.height * scale];
+      ctx.fillStyle = '#fff'; // transparent pictures get a white background too
+      ctx.fillRect(0, 0, size, size);
+      ctx.drawImage(bitmap, (size - w) / 2, (size - h) / 2, w, h);
+      return { left: Math.ceil((size - w) / 2) + 1, top: Math.ceil((size - h) / 2) + 1 };
+    };
+    const longest = Math.max(bitmap.width, bitmap.height);
+    const { left, top } = draw(size / longest);
+    const corners = [[left, top], [size - 1 - left, top], [left, size - 1 - top], [size - 1 - left, size - 1 - top]];
+    const white = corners.every(([x, y]) => ctx.getImageData(x, y, 1, 1).data.every(v => v > 235));
+    draw(white ? size / longest / 1.15 : size / Math.min(bitmap.width, bitmap.height));
+    return canvas.toDataURL('image/jpeg', .85);
+  }
+  async function usePicture(file) {
+    productSave.disabled = true;
+    try {
+      setPic(await shrinkPicture(file));
+      productMsg.textContent = '';
+    } catch (err) {
+      console.error('Picture failed', err);
+      productMsg.textContent = 'This picture can\'t be opened. Try a JPG or PNG.';
+    }
+    productSave.disabled = false;
+  }
+  field.pic.addEventListener('change', () => { if (field.pic.files[0]) usePicture(field.pic.files[0]); });
+  productDialog.addEventListener('paste', e => {
+    const file = [...e.clipboardData.files].find(f => f.type.startsWith('image/'));
+    if (file) { e.preventDefault(); usePicture(file); }
+  });
+
+  // Typing the name of a product the app knows brings up its details, to change or delete it.
+  field.en.addEventListener('change', () => {
+    if (editing) return;
+    if (filled) { // the name changed again: take back what was filled in, not what was typed
+      if (field.he.value === filled.he) field.he.value = '';
+      if (pic === filled.pic) setPic('');
+    }
+    filled = findProduct(productKey(field.en.value)) ?? null;
+    if (filled) {
+      field.he.value ||= filled.he;
+      field.group.value = filled.group;
+      if (!pic) setPic(filled.pic);
+    }
+    showDelete(filled?.en);
+    productMsg.textContent = filled ? `${cap(filled.en)} is already in the app. Saving changes it for the whole family.` : '';
+  });
+
+  // Not awaited: offline, the change is kept on the phone and sent later.
+  function saveProducts(changed, name, done) {
+    const batch = writeBatch(db);
+    for (const p of changed) batch.set(productDoc(p.en), p);
+    batch.commit().catch(err => {
+      console.error('Product save failed', err);
+      productMsg.textContent = `The change to ${name} was not saved. Try again.`;
+    });
+    fillProduct(null, done);
+  }
+  productForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const p = { en: productKey(field.en.value), he: field.he.value.trim().replace(/\s+/g, ' '), group: field.group.value, pic };
+    const problem = productProblem(p, editing);
+    if (problem) { productMsg.textContent = problem; return; }
+    const renamed = editing && editing !== p.en ? [{ en: editing, removed: true }] : [];
+    saveProducts([p, ...renamed], cap(p.en), `${cap(p.en)} is saved for the whole family.`);
+  });
+  productDel.addEventListener('click', () => {
+    const en = editing || filled.en;
+    if (!productDel.dataset.armed) {
+      productDel.dataset.armed = 'yes';
+      productDel.textContent = `Tap again to delete ${cap(en)}`;
+      return;
+    }
+    saveProducts([{ en, removed: true }], cap(en), `${cap(en)} is deleted. Lists and orders that have it keep it.`);
+  });
+  document.getElementById('product-close').addEventListener('click', () => productDialog.close());
+  for (const id of ['product-open', 'side-product']) document.getElementById(id).addEventListener('click', openProduct);
+
   for (const id of ['family-open', 'side-family']) document.getElementById(id).addEventListener('click', () => openFamily());
 
   render();
@@ -971,9 +1147,21 @@
     status = 'Could not connect to the family list. Check the connection and reload.';
     render();
   }
+  function watchProducts() {
+    onSnapshot(collection(ref, 'products'), snap => {
+      products = snap.docs.map(d => d.data()).filter(p => typeof p.en === 'string');
+      productsState = 'ready';
+      applyProducts(products);
+      render();
+      renderMine();
+    }, err => {
+      console.error('Products failed to load', err);
+      productsState = productsState === 'ready' ? 'ready' : 'off';
+    });
+  }
   // includeMetadataChanges: without it, the server confirming that a new family has no list yet is never reported.
   signInAnonymously(auth)
-    .then(() => onSnapshot(ref, { includeMetadataChanges: true }, snap => {
+    .then(() => { watchProducts(); onSnapshot(ref, { includeMetadataChanges: true }, snap => {
       const data = snap.data();
       // Offline with no local copy also looks empty; only the server can say the family has no list yet.
       if (!data && snap.metadata.fromCache) return;
@@ -996,7 +1184,7 @@
       loaded = true;
       syncAdd();
       render();
-    }, connectionFailed))
+    }, connectionFailed); })
     .catch(connectionFailed);
 
   // Offline support: cache the app shell.

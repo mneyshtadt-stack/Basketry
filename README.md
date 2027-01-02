@@ -62,6 +62,7 @@ grocery.html          The app: page, styles and UI code
 list.js               List logic: add, merge, tick, quantities, grouping
 translate.js          Hebrew ↔ English dictionary and product groups
 icons.js              Which photo goes with which product
+products.js           The family's own products, added in the app
 orders.js             Saved orders: save, search, copy, group by date
 photos/               Product photos, with index.json and CREDITS.md
 sw.js                 Service worker (offline support)
@@ -85,6 +86,10 @@ The app must be served over HTTP (not opened as a file), because it uses ES modu
 After changing `grocery.html`, copy it over `index.html` so both stay identical.
 
 ### Adding a product
+
+In the app, tap **Add product**: picture, English name, Hebrew name, group. Every phone in the family gets it at once, with no deploy.
+
+To build a product in for everyone who uses the code:
 
 1. **Translation:** add the Hebrew spelling to `HE_TO_EN` in `translate.js`. The first spelling listed for a product is the one shown.
 2. **Group:** add the English name to the right group in `GROUP_FOR`.

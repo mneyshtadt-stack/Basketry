@@ -1,8 +1,8 @@
 // Network-first: online loads always get the latest files; the cache is the offline fallback.
-const CACHE = 'grocery-v19';
+const CACHE = 'grocery-v20';
 // The page can't start without the Firebase files; keep their version in step with grocery.html.
 const FIREBASE = 'https://www.gstatic.com/firebasejs/';
-const SHELL = ['./', 'grocery.html', 'list.js', 'translate.js', 'orders.js', 'icons.js', 'manifest.webmanifest', 'icon.svg',
+const SHELL = ['./', 'grocery.html', 'list.js', 'translate.js', 'orders.js', 'icons.js', 'products.js', 'manifest.webmanifest', 'icon.svg',
   ...['app', 'auth', 'firestore', 'functions'].map(f => `${FIREBASE}10.13.2/firebase-${f}.js`)];
 
 self.addEventListener('install', e => {

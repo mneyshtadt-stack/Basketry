@@ -27,22 +27,17 @@ export const HE_TO_EN = {
 
 const HEBREW = /[֐-׿]/;
 
-// English word to Hebrew (first match wins, so 'Potatoes' gives 'תפוחי אדמה').
-const EN_TO_HE = {};
-for (const [he, en] of Object.entries(HE_TO_EN)) {
-  if (!(en in EN_TO_HE)) EN_TO_HE[en] = he;
-}
-
-// Hebrew label for an English name, or '' when unknown.
+// Hebrew label for an English name, or '' when unknown. The first label listed wins; products.js changes the dictionary while the app runs.
 export function hebrewOf(en) {
-  return EN_TO_HE[String(en).toLowerCase()] ?? '';
+  const key = String(en).toLowerCase();
+  return Object.keys(HE_TO_EN).find(he => HE_TO_EN[he] === key) ?? '';
 }
 
 // Returns { name, he } where name is English and he is the Hebrew, when known.
 export function bilingual(input) {
   const clean = String(input ?? '').trim();
   if (!HEBREW.test(clean)) {
-    const he = EN_TO_HE[clean.toLowerCase()];
+    const he = hebrewOf(clean);
     return he ? { name: clean, he } : { name: clean };
   }
   const stripped = clean.replace(/^['"]+/, '').trim();
